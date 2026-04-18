@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology PBA Guide – Class 10 FBISE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --card: #1c2333;
+    --border: #30363d;
+    --accent-green: #39d353;
+    --accent-blue: #58a6ff;
+    --accent-yellow: #f0c040;
+    --accent-red: #ff6e6e;
+    --accent-purple: #bc8cff;
+    --accent-teal: #3ddbd9;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --tag-bg: #21262d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d1117 0%, #1a2035 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 200px;
+    background: radial-gradient(ellipse, rgba(57,211,83,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(57,211,83,0.15);
+    border: 1px solid rgba(57,211,83,0.4);
+    color: var(--accent-green);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+  header h1 span { color: var(--accent-green); }
+  header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 1rem 1.1rem 0.85rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent-green); border-bottom-color: var(--accent-green); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 2rem 1.5rem; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .sec-header {
+    margin-bottom: 1.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+  }
+  .sec-header p { color: var(--text-muted); font-size: 0.92rem; }
+  .marks-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+    margin-left: 0.6rem;
+    vertical-align: middle;
+  }
+  .major-badge { background: rgba(88,166,255,0.15); color: var(--accent-blue); border: 1px solid rgba(88,166,255,0.3); }
+  .minor-badge { background: rgba(240,192,64,0.15); color: var(--accent-yellow); border: 1px solid rgba(240,192,64,0.3); }
+
+  /* ── PRACTICAL CARD ── */
+  .prac-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.4rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .prac-card:hover { border-color: #444c56; }
+  .prac-header {
+    padding: 1.1rem 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    user-select: none;
+  }
+  .prac-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .major-num { background: rgba(88,166,255,0.15); color: var(--accent-blue); }
+  .minor-num { background: rgba(240,192,64,0.15); color: var(--accent-yellow); }
+  .prac-title {
+    flex: 1;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .prac-toggle {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    transition: transform 0.25s;
+    margin-top: 0.1rem;
+  }
+  .prac-card.open .prac-toggle { transform: rotate(180deg); }
+
+  .prac-body {
+    display: none;
+    padding: 0 1.3rem 1.3rem;
+    border-top: 1px solid var(--border);
+    animation: slideDown 0.2s ease;
+  }
+  .prac-card.open .prac-body { display: block; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BODY INNER ── */
+  .concept-box {
+    background: rgba(57,211,83,0.06);
+    border-left: 3px solid var(--accent-green);
+    padding: 0.8rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0 0.8rem;
+    font-size: 0.9rem;
+  }
+  .concept-box strong { color: var(--accent-green); }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.8rem 0; }
+  @media (max-width: 540px) { .info-grid { grid-template-columns: 1fr; } }
+
+  .info-block {
+    background: var(--tag-bg);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+  }
+  .info-block .label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+  .info-block ul { padding-left: 1.1rem; }
+  .info-block li { margin-bottom: 0.2rem; }
+
+  .obs-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin: 0.8rem 0; }
+  .obs-table th {
+    background: var(--tag-bg);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .obs-table td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .obs-table tr:last-child td { border-bottom: none; }
+  .pos { color: var(--accent-green); font-weight: 600; }
+  .neg { color: var(--accent-red); font-weight: 600; }
+
+  .qa-block { margin-top: 1rem; }
+  .qa-block h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-purple);
+    margin-bottom: 0.6rem;
+  }
+  .q-item { margin-bottom: 0.9rem; font-size: 0.88rem; }
+  .q-item .q { font-weight: 600; color: var(--accent-blue); margin-bottom: 0.2rem; }
+  .q-item .a { color: var(--text); padding-left: 0.8rem; border-left: 2px solid var(--border); }
+
+  .step-list { counter-reset: step; padding: 0; list-style: none; margin: 0.6rem 0; }
+  .step-list li {
+    counter-increment: step;
+    display: flex; gap: 0.7rem;
+    font-size: 0.88rem;
+    margin-bottom: 0.55rem;
+    align-items: flex-start;
+  }
+  .step-list li::before {
+    content: counter(step);
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    background: rgba(88,166,255,0.15);
+    color: var(--accent-blue);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-top: 0.15rem;
+  }
+
+  .tip-box {
+    background: rgba(240,192,64,0.07);
+    border: 1px solid rgba(240,192,64,0.25);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+  }
+  .tip-box strong { color: var(--accent-yellow); }
+
+  /* ── OVERVIEW PAGE ── */
+  .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem; }
+  @media (max-width: 540px) { .overview-grid { grid-template-columns: 1fr; } }
+  .ov-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .ov-card h3 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .ov-card p { font-size: 0.85rem; color: var(--text-muted); }
+  .ov-card .count {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .blue { color: var(--accent-blue); } .green { color: var(--accent-green); }
+  .yellow { color: var(--accent-yellow); } .purple { color: var(--accent-purple); }
+
+  .all-list { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .all-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-size: 0.87rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .all-item:hover { background: var(--tag-bg); border-color: #444c56; }
+  .all-item .tag {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif;
+  }
+  .all-item .tag.M { background: rgba(88,166,255,0.15); color: var(--accent-blue); }
+  .all-item .tag.m { background: rgba(240,192,64,0.15); color: var(--accent-yellow); }
+
+  /* ── DIAGRAMS ── */
+  .diagram-section {
+    margin: 1rem 0;
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .diagram-label {
+    background: var(--tag-bg);
+    padding: 0.45rem 1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .diagram-section svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0.5rem;
+  }
+  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  @media (max-width: 580px) { .diag-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">FBISE SSC-II · Class 10</div>
+  <h1>Biology <span>PBA</span> Complete Guide</h1>
+  <p>All Major &amp; Minor Practicals explained simply — concept, procedure, observations &amp; exam Q&amp;A</p>
+</header>
+
+<nav class="nav-wrap">
+  <button class="nav-btn active" onclick="showSection('overview')">📋 Overview</button>
+  <button class="nav-btn" onclick="showSection('food')">🍎 Food Tests</button>
+  <button class="nav-btn" onclick="showSection('enzyme')">⚗️ Enzyme</button>
+  <button class="nav-btn" onclick="showSection('photo')">🌿 Photosynthesis</button>
+  <button class="nav-btn" onclick="showSection('minerals')">🌱 Minerals</button>
+  <button class="nav-btn" onclick="showSection('transpiration')">💧 Transpiration</button>
+  <button class="nav-btn" onclick="showSection('co2')">🌬️ CO₂ &amp; Heart</button>
+  <button class="nav-btn" onclick="showSection('tropic')">🌻 Tropic/Nervous</button>
+  <button class="nav-btn" onclick="showSection('minor')">🔬 Minor Practicals</button>
+  <button class="nav-btn" onclick="showSection('microscope')">🔭 Microscope</button>
+  <button class="nav-btn" onclick="showSection('magnification')">📏 Magnification</button>
+</nav>
+
+<!-- ══════════════════ OVERVIEW ══════════════════ -->
+<div class="section active" id="overview">
+  <div class="sec-header">
+    <h2>Full PBA Overview</h2>
+    <p>Everything you need to know at a glance before diving into each practical.</p>
+  </div>
+
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="count blue">10</div>
+      <h3>Major Practicals</h3>
+      <p>Section A · 60% marks · 12 marks total. One experiment chosen for deep Q&A.</p>
+    </div>
+    <div class="ov-card">
+      <div class="count yellow">11</div>
+      <h3>Minor Practicals</h3>
+      <p>Section B · 40% marks · 8 marks total. Multiple experiments tested together.</p>
+    </div>
+    <div class="ov-card">
+      <div class="count green">20</div>
+      <h3>Total Marks</h3>
+      <p>PBA paper is worth 20 marks. No viva voce, no practical notebook marks.</p>
+    </div>
+    <div class="ov-card">
+      <div class="count purple">2</div>
+      <h3>Sections</h3>
+      <p>Section A: 1 major practical Q. Section B: 1 combined minor practical Q.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem">
+    <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.8rem;">All Practicals — Quick List</h3>
+    <div class="all-list">
+      <div class="all-item" onclick="showSection('food')"><span class="tag M">MAJ</span>1. Food Tests (Iodine, Benedict's, Biuret, Emulsion)</div>
+      <div class="all-item" onclick="showSection('enzyme')"><span class="tag M">MAJ</span>2. Enzyme-Catalyzed Reaction (temperature &amp; pH)</div>
+      <div class="all-item" onclick="showSection('photo')"><span class="tag M">MAJ</span>3. Photosynthesis — Hydrogen Carbonate Indicator / Disc Method</div>
+      <div class="all-item" onclick="showSection('photo')"><span class="tag M">MAJ</span>4. Limiting Factors of Photosynthesis (temp &amp; CO₂)</div>
+      <div class="all-item" onclick="showSection('minerals')"><span class="tag M">MAJ</span>5. Effect of Minerals (N &amp; Mg) on Plant Growth</div>
+      <div class="all-item" onclick="showSection('transpiration')"><span class="tag M">MAJ</span>6. Transpiration — Cobalt Chloride Paper</div>
+      <div class="all-item" onclick="showSection('co2')"><span class="tag M">MAJ</span>7. Exhaled Air Contains CO₂</div>
+      <div class="all-item" onclick="showSection('co2')"><span class="tag M">MAJ</span>8. Effect of Exercise on Heart Rate &amp; Breathing Rate</div>
+      <div class="all-item" onclick="showSection('tropic')"><span class="tag M">MAJ</span>9. Tropic Responses (Phototropism &amp; Geotropism)</div>
+      <div class="all-item" onclick="showSection('tropic')"><span class="tag M">MAJ</span>10. Reaction Time Response</div>
+      <div class="all-item" onclick="showSection('minor')"><span class="tag m">MIN</span>1. Diffusion (factors affecting rate)</div>
+      <div class="all-item" onclick="showSection('minor')"><span class="tag m">MIN</span>2. Osmosis — Potato Strips</div>
+      <div class="all-item" onclick="showSection('minor')"><span class="tag m">MIN</span>3. Dissect Seeds (Monocot &amp; Dicot)</div>
+      <div class="all-item" onclick="showSection('minor')"><span class="tag m">MIN</span>4. Dissect Flowers (Monocot &amp; Dicot)</div>
+      <div class="all-item" onclick="showSection('minor')"><span class="tag m">MIN</span>5. Germination (Epigeal &amp; Hypogeal)</div>
+      <div class="all-item" onclick="showSection('minor')"><span class="tag m">MIN</span>6. Continuous &amp; Discontinuous Variation</div>
+      <div class="all-item" onclick="showSection('minor')"><span class="tag m">MIN</span>7. Ecosystem — Quadrat / Sampling Method</div>
+      <div class="all-item" onclick="showSection('microscope')"><span class="tag m">MIN</span>8. Microscope — Protista &amp; Animal/Plant Cells</div>
+      <div class="all-item" onclick="showSection('microscope')"><span class="tag m">MIN</span>9. Animal Tissues (prepared slides)</div>
+      <div class="all-item" onclick="showSection('microscope')"><span class="tag m">MIN</span>10. Plant Tissues (prepared slides)</div>
+      <div class="all-item" onclick="showSection('magnification')"><span class="tag m">MIN</span>11. Magnification Calculation</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ FOOD TESTS ══════════════════ -->
+<div class="section" id="food">
+  <div class="sec-header">
+    <h2>🍎 Food Tests <span class="marks-badge major-badge">Major #1</span></h2>
+    <p>Qualitative tests to detect 4 types of nutrients in food samples.</p>
+  </div>
+
+  <div class="concept-box">
+    <strong>Core Idea:</strong> Different nutrients react with specific chemicals to produce specific colour changes. These are called qualitative tests — they tell you IF a nutrient is present, not how much.
+  </div>
+
+  <div class="prac-card open" id="card-food1">
+    <div class="prac-header" onclick="toggleCard('card-food1')">
+      <div class="prac-num major-num">1a</div>
+      <div class="prac-title">Iodine Test — for STARCH</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="label">Reagent</div>
+          Iodine solution (brown/yellow colour)
+        </div>
+        <div class="info-block">
+          <div class="label">Positive Result</div>
+          <span class="pos">Blue-Black colour</span>
+        </div>
+      </div>
+      <p style="font-size:0.88rem;margin-bottom:0.6rem">Iodine molecules get trapped inside the coiled structure of starch, causing the blue-black colour. If starch is absent, iodine stays its original brown/yellow.</p>
+      <ol class="step-list">
+        <li>Put a small piece of food (e.g. bread, potato) on a white tile.</li>
+        <li>Add 2–3 drops of iodine solution on it.</li>
+        <li>Observe the colour change.</li>
+      </ol>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What is the positive result of iodine test?</div>
+          <div class="a">A: Blue-black colour indicates the presence of starch.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Why does iodine turn blue-black with starch?</div>
+          <div class="a">A: Iodine molecules are trapped in the helical (coil-like) structure of starch molecules, producing the blue-black colour.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Does iodine test detect glucose?</div>
+          <div class="a">A: No. Iodine only tests for starch. To test glucose, Benedict's test is used.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-food2">
+    <div class="prac-header" onclick="toggleCard('card-food2')">
+      <div class="prac-num major-num">1b</div>
+      <div class="prac-title">Benedict's Test — for GLUCOSE (Reducing Sugars)</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="label">Reagent</div>
+          Benedict's solution (blue colour) + heat
+        </div>
+        <div class="info-block">
+          <div class="label">Positive Result</div>
+          <span class="pos">Brick-red / orange precipitate</span>
+        </div>
+      </div>
+      <p style="font-size:0.88rem;margin-bottom:0.6rem">Glucose is a reducing sugar. It reduces the copper sulphate in Benedict's solution (Cu²⁺ → Cu₂O), forming a brick-red precipitate. The more sugar present, the more red/orange the colour.</p>
+      <ol class="step-list">
+        <li>Add food solution to a test tube.</li>
+        <li>Add equal volume of Benedict's solution.</li>
+        <li>Heat the test tube in a water bath for 2–3 minutes.</li>
+        <li>Observe colour change.</li>
+      </ol>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What colour does Benedict's solution change to if glucose is present?</div>
+          <div class="a">A: It changes from blue to brick-red/orange due to formation of copper(I) oxide precipitate.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Why must the tube be heated in Benedict's test?</div>
+          <div class="a">A: Heat provides activation energy for the reducing reaction between glucose and copper sulphate.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-food3">
+    <div class="prac-header" onclick="toggleCard('card-food3')">
+      <div class="prac-num major-num">1c</div>
+      <div class="prac-title">Biuret Test — for PROTEIN</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="label">Reagent</div>
+          NaOH + few drops of CuSO₄ (or Biuret reagent)
+        </div>
+        <div class="info-block">
+          <div class="label">Positive Result</div>
+          <span class="pos">Purple / violet colour</span>
+        </div>
+      </div>
+      <p style="font-size:0.88rem;margin-bottom:0.6rem">Copper ions (Cu²⁺) react with peptide bonds in protein under alkaline conditions (NaOH), producing a purple/violet complex. No heating required.</p>
+      <ol class="step-list">
+        <li>Add food solution to a test tube.</li>
+        <li>Add NaOH solution (to make it alkaline).</li>
+        <li>Add a few drops of dilute copper sulphate (CuSO₄).</li>
+        <li>Mix and observe — purple/violet = protein present.</li>
+      </ol>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What does the purple colour in Biuret test indicate?</div>
+          <div class="a">A: It indicates the presence of peptide bonds, which means protein is present in the food sample.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-food4">
+    <div class="prac-header" onclick="toggleCard('card-food4')">
+      <div class="prac-num major-num">1d</div>
+      <div class="prac-title">Emulsion Test — for FAT (Lipids)</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="label">Reagent</div>
+          Absolute ethanol + cold water
+        </div>
+        <div class="info-block">
+          <div class="label">Positive Result</div>
+          <span class="pos">Milky-white emulsion</span>
+        </div>
+      </div>
+      <p style="font-size:0.88rem;margin-bottom:0.6rem">Fat dissolves in ethanol (alcohol). When this ethanol-fat solution is poured into water, fat cannot dissolve in water, so it forms tiny droplets → creating a cloudy/milky white emulsion.</p>
+      <ol class="step-list">
+        <li>Grind food and add to a test tube with absolute ethanol.</li>
+        <li>Shake well so fat dissolves in ethanol.</li>
+        <li>Pour this solution into a tube of cold water.</li>
+        <li>Milky white cloudiness = fat present.</li>
+      </ol>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why is ethanol used in the emulsion test?</div>
+          <div class="a">A: Fat dissolves in ethanol (it is soluble in ethanol). When this solution is added to water, fat comes out as tiny droplets forming a milky emulsion.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: What is the positive result of the emulsion test?</div>
+          <div class="a">A: A milky white / cloudy emulsion indicates the presence of fat/lipids.</div>
+        </div>
+      </div>
+      <div class="tip-box"><strong>⚡ Exam Tip:</strong> The table they often ask you to complete in PBA — know all 4 food tests, their reagents, and both positive AND negative results.</div>
+    </div>
+  </div>
+
+  <table class="obs-table" style="margin-top:1rem">
+    <tr><th>Food Type</th><th>Reagent</th><th>Positive (+)</th><th>Negative (−)</th></tr>
+    <tr><td>Starch</td><td>Iodine solution</td><td class="pos">Blue-black</td><td class="neg">Stays brown/yellow</td></tr>
+    <tr><td>Glucose</td><td>Benedict's + heat</td><td class="pos">Brick-red/orange</td><td class="neg">Stays blue</td></tr>
+    <tr><td>Protein</td><td>NaOH + CuSO₄</td><td class="pos">Purple/violet</td><td class="neg">Stays blue</td></tr>
+    <tr><td>Fat</td><td>Ethanol + cold water</td><td class="pos">Milky-white emulsion</td><td class="neg">Stays clear</td></tr>
+  </table>
+
+  <!-- DIAGRAMS -->
+  <div class="diagram-section" style="margin-top:1.4rem">
+    <div class="diagram-label">🎨 Diagram — 4 Food Test Tubes (Colour Results)</div>
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+      <!-- background -->
+      <rect width="700" height="220" fill="#0d1117"/>
+      <!-- Test tube 1: Iodine / Starch — blue-black -->
+      <g transform="translate(60,20)">
+        <rect x="20" y="30" width="40" height="100" rx="4" fill="#1a1a3e" stroke="#58a6ff" stroke-width="1.5"/>
+        <ellipse cx="40" cy="30" rx="20" ry="6" fill="#1a1a3e" stroke="#58a6ff" stroke-width="1.5"/>
+        <rect x="22" y="32" width="36" height="96" rx="3" fill="#1e1b6e"/>
+        <!-- label -->
+        <text x="40" y="150" text-anchor="middle" fill="#8b949e" font-size="10">Iodine</text>
+        <text x="40" y="164" text-anchor="middle" fill="#8b949e" font-size="10">+ Starch</text>
+        <text x="40" y="182" text-anchor="middle" fill="#58a6ff" font-size="11" font-weight="700">Blue-Black ✓</text>
+        <!-- dropper -->
+        <rect x="52" y="10" width="8" height="18" rx="2" fill="#a07020"/>
+        <polygon points="56,28 52,38 60,38" fill="#b08030"/>
+      </g>
+      <!-- Test tube 2: Benedict's / Glucose — brick red -->
+      <g transform="translate(210,20)">
+        <rect x="20" y="30" width="40" height="100" rx="4" fill="#3a1a0a" stroke="#58a6ff" stroke-width="1.5"/>
+        <ellipse cx="40" cy="30" rx="20" ry="6" fill="#3a1a0a" stroke="#58a6ff" stroke-width="1.5"/>
+        <rect x="22" y="32" width="36" height="96" rx="3" fill="#c0390a"/>
+        <!-- flame under -->
+        <ellipse cx="40" cy="140" rx="14" ry="5" fill="#f0c040" opacity="0.5"/>
+        <path d="M34,140 Q40,128 46,140" fill="#ff6e00" opacity="0.7"/>
+        <text x="40" y="158" text-anchor="middle" fill="#8b949e" font-size="10">Benedict's</text>
+        <text x="40" y="170" text-anchor="middle" fill="#8b949e" font-size="10">+ Heat</text>
+        <text x="40" y="188" text-anchor="middle" fill="#39d353" font-size="11" font-weight="700">Brick-Red ✓</text>
+      </g>
+      <!-- Test tube 3: Biuret / Protein — purple -->
+      <g transform="translate(360,20)">
+        <rect x="20" y="30" width="40" height="100" rx="4" fill="#2a1040" stroke="#58a6ff" stroke-width="1.5"/>
+        <ellipse cx="40" cy="30" rx="20" ry="6" fill="#2a1040" stroke="#58a6ff" stroke-width="1.5"/>
+        <rect x="22" y="32" width="36" height="96" rx="3" fill="#8b3fc8"/>
+        <text x="40" y="150" text-anchor="middle" fill="#8b949e" font-size="10">NaOH</text>
+        <text x="40" y="162" text-anchor="middle" fill="#8b949e" font-size="10">+ CuSO₄</text>
+        <text x="40" y="180" text-anchor="middle" fill="#bc8cff" font-size="11" font-weight="700">Purple ✓</text>
+      </g>
+      <!-- Test tube 4: Emulsion / Fat — milky -->
+      <g transform="translate(510,20)">
+        <rect x="20" y="30" width="40" height="100" rx="4" fill="#1a2a2a" stroke="#58a6ff" stroke-width="1.5"/>
+        <ellipse cx="40" cy="30" rx="20" ry="6" fill="#1a2a2a" stroke="#58a6ff" stroke-width="1.5"/>
+        <!-- milky lower half -->
+        <rect x="22" y="82" width="36" height="46" rx="3" fill="#ddeef5"/>
+        <rect x="22" y="32" width="36" height="50" rx="3" fill="#2a3a4a"/>
+        <!-- wavy separation -->
+        <path d="M22,82 Q31,77 40,82 Q49,87 58,82" fill="none" stroke="#9ecfdf" stroke-width="1.5"/>
+        <text x="40" y="150" text-anchor="middle" fill="#8b949e" font-size="10">Ethanol</text>
+        <text x="40" y="162" text-anchor="middle" fill="#8b949e" font-size="10">+ Water</text>
+        <text x="40" y="180" text-anchor="middle" fill="#3ddbd9" font-size="11" font-weight="700">Milky-White ✓</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="diagram-section" style="margin-top:1rem">
+    <div class="diagram-label">🔬 Diagram — Benedict's Test Setup (Water Bath)</div>
+    <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+      <rect width="520" height="200" fill="#0d1117"/>
+      <!-- beaker (water bath) -->
+      <rect x="120" y="60" width="200" height="110" rx="5" fill="none" stroke="#58a6ff" stroke-width="2"/>
+      <rect x="122" y="62" width="196" height="106" rx="4" fill="#0a2a4a" opacity="0.6"/>
+      <!-- water level -->
+      <rect x="122" y="100" width="196" height="68" rx="4" fill="#0a3a6a" opacity="0.7"/>
+      <text x="220" y="92" text-anchor="middle" fill="#58a6ff" font-size="10">Water Bath (100°C)</text>
+      <!-- test tube inside beaker -->
+      <rect x="190" y="70" width="28" height="80" rx="4" fill="#c0390a"/>
+      <ellipse cx="204" cy="70" rx="14" ry="4" fill="#c0390a" stroke="#ff6e6e" stroke-width="1"/>
+      <text x="204" y="64" text-anchor="middle" fill="#ff6e6e" font-size="9">Food +</text>
+      <text x="204" y="55" text-anchor="middle" fill="#ff6e6e" font-size="9">Benedict's</text>
+      <!-- tripod / heatproof mat -->
+      <rect x="90" y="170" width="260" height="8" rx="3" fill="#444c56"/>
+      <!-- bunsen burner flame hint -->
+      <path d="M210,170 Q220,155 230,170" fill="#f0c040" opacity="0.6"/>
+      <!-- arrows label -->
+      <text x="370" y="100" fill="#8b949e" font-size="11">Result:</text>
+      <text x="370" y="116" fill="#39d353" font-size="11" font-weight="600">Brick-red</text>
+      <text x="370" y="130" fill="#8b949e" font-size="10">if glucose</text>
+      <text x="370" y="144" fill="#8b949e" font-size="10">is present</text>
+      <line x1="350" y1="115" x2="320" y2="108" stroke="#39d353" stroke-width="1.5" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ══════════════════ ENZYME ══════════════════ -->
+<div class="section" id="enzyme">
+  <div class="sec-header">
+    <h2>⚗️ Enzyme-Catalyzed Reaction <span class="marks-badge major-badge">Major #2</span></h2>
+    <p>Effect of temperature and pH on the rate of an enzyme reaction.</p>
+  </div>
+
+  <div class="concept-box">
+    <strong>Core Idea:</strong> Enzymes are biological catalysts (usually proteins). They speed up chemical reactions in living things. Their activity depends heavily on temperature and pH. Each enzyme has an optimum temperature and optimum pH at which it works fastest. Going above or below this causes reduced activity or denaturation (permanent damage to shape).
+  </div>
+
+  <div class="prac-card open" id="card-enz1">
+    <div class="prac-header" onclick="toggleCard('card-enz1')">
+      <div class="prac-num major-num">2a</div>
+      <div class="prac-title">Effect of TEMPERATURE on Enzyme Activity</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <p style="font-size:0.88rem;margin-bottom:0.7rem">Common example: Amylase enzyme breaking down starch (tested with iodine at intervals). OR catalase enzyme (from potato/liver) breaking down hydrogen peroxide.</p>
+      <ol class="step-list">
+        <li>Set up 4 water baths at different temperatures: 0°C, 20°C, 37°C, 60°C.</li>
+        <li>Place test tubes with enzyme + substrate (e.g. amylase + starch) in each bath.</li>
+        <li>Leave for a fixed time, then test with iodine.</li>
+        <li>Compare how quickly starch disappears (iodine no longer turns blue-black).</li>
+      </ol>
+      <table class="obs-table">
+        <tr><th>Temperature</th><th>Observation</th><th>Explanation</th></tr>
+        <tr><td>0°C (ice cold)</td><td>Very slow reaction</td><td>Enzyme molecules have very little kinetic energy; rarely collide with substrate</td></tr>
+        <tr><td>~37°C (body temp)</td><td class="pos">Fastest reaction</td><td>Optimum temperature — enzyme active site fits substrate perfectly</td></tr>
+        <tr><td>60°C+</td><td class="neg">No reaction</td><td>Enzyme is denatured — active site shape is destroyed permanently</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What is the optimum temperature for most human enzymes?</div>
+          <div class="a">A: Around 37°C (body temperature).</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: What happens to an enzyme above its optimum temperature?</div>
+          <div class="a">A: The enzyme is denatured — its active site changes shape permanently and can no longer bind to the substrate. Reaction rate drops to zero.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Why does enzyme activity slow at low temperatures?</div>
+          <div class="a">A: At low temperatures, enzyme and substrate molecules move slowly with less kinetic energy, so fewer enzyme-substrate complexes form per unit time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-enz2">
+    <div class="prac-header" onclick="toggleCard('card-enz2')">
+      <div class="prac-num major-num">2b</div>
+      <div class="prac-title">Effect of pH on Enzyme Activity</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <p style="font-size:0.88rem;margin-bottom:0.7rem">pH affects the ionic charges on the enzyme's active site. Each enzyme works best at its own specific optimum pH.</p>
+      <table class="obs-table">
+        <tr><th>Enzyme</th><th>Location</th><th>Optimum pH</th></tr>
+        <tr><td>Salivary amylase</td><td>Mouth</td><td class="pos">~7 (neutral)</td></tr>
+        <tr><td>Pepsin</td><td>Stomach</td><td class="pos">~2 (very acidic)</td></tr>
+        <tr><td>Trypsin</td><td>Small intestine</td><td class="pos">~8 (slightly alkaline)</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What happens to an enzyme at the wrong pH?</div>
+          <div class="a">A: Extreme pH values change the ionic bonds and shape of the enzyme's active site, causing denaturation. The enzyme can no longer catalyze reactions.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Which enzyme works best in acidic conditions?</div>
+          <div class="a">A: Pepsin, found in the stomach, works best at pH 2 (very acidic).</div>
+        </div>
+      </div>
+      <div class="tip-box"><strong>⚡ Remember:</strong> Enzyme + Substrate → Enzyme-Substrate Complex → Products + Enzyme (enzyme is reused). This is the "lock and key" model — active site = lock, substrate = key.</div>
+
+      <!-- ENZYME DIAGRAMS -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">🔑 Diagram — Lock & Key Model of Enzyme Action</div>
+        <svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="640" height="180" fill="#0d1117"/>
+          <!-- Step 1: Enzyme alone -->
+          <g transform="translate(20,20)">
+            <text x="60" y="14" text-anchor="middle" fill="#8b949e" font-size="10">1. Enzyme (free)</text>
+            <!-- enzyme body -->
+            <rect x="10" y="22" width="100" height="60" rx="10" fill="#1c3a5a" stroke="#58a6ff" stroke-width="2"/>
+            <!-- active site notch -->
+            <rect x="38" y="55" width="34" height="27" rx="4" fill="#0d1117"/>
+            <text x="55" y="50" text-anchor="middle" fill="#58a6ff" font-size="9">Active</text>
+            <text x="55" y="61" text-anchor="middle" fill="#58a6ff" font-size="9">Site</text>
+          </g>
+          <!-- Arrow 1 -->
+          <text x="155" y="72" fill="#8b949e" font-size="18">→</text>
+          <!-- Step 2: Enzyme-Substrate Complex -->
+          <g transform="translate(180,20)">
+            <text x="70" y="14" text-anchor="middle" fill="#8b949e" font-size="10">2. E-S Complex</text>
+            <rect x="10" y="22" width="100" height="60" rx="10" fill="#1c3a5a" stroke="#58a6ff" stroke-width="2"/>
+            <rect x="38" y="55" width="34" height="27" rx="4" fill="#0d1117"/>
+            <!-- substrate fitting in -->
+            <rect x="40" y="57" width="30" height="23" rx="3" fill="#39d353" opacity="0.85"/>
+            <text x="70" y="100" text-anchor="middle" fill="#39d353" font-size="9">Substrate</text>
+            <text x="70" y="110" text-anchor="middle" fill="#8b949e" font-size="9">fits active site</text>
+          </g>
+          <!-- Arrow 2 -->
+          <text x="315" y="72" fill="#8b949e" font-size="18">→</text>
+          <!-- Step 3: Products released -->
+          <g transform="translate(340,20)">
+            <text x="70" y="14" text-anchor="middle" fill="#8b949e" font-size="10">3. Products Released</text>
+            <rect x="10" y="22" width="100" height="60" rx="10" fill="#1c3a5a" stroke="#58a6ff" stroke-width="2"/>
+            <rect x="38" y="55" width="34" height="27" rx="4" fill="#0d1117"/>
+            <!-- two product pieces floating -->
+            <rect x="28" y="92" width="22" height="14" rx="3" fill="#f0c040" opacity="0.9"/>
+            <rect x="58" y="92" width="22" height="14" rx="3" fill="#ff6e6e" opacity="0.9"/>
+            <text x="70" y="118" text-anchor="middle" fill="#8b949e" font-size="9">Substrate broken into products</text>
+          </g>
+          <!-- Arrow 3 -->
+          <text x="473" y="72" fill="#8b949e" font-size="18">→</text>
+          <!-- Step 4: Enzyme reused -->
+          <g transform="translate(500,20)">
+            <text x="60" y="14" text-anchor="middle" fill="#8b949e" font-size="10">4. Enzyme reused</text>
+            <rect x="10" y="22" width="100" height="60" rx="10" fill="#1c3a5a" stroke="#39d353" stroke-width="2"/>
+            <rect x="38" y="55" width="34" height="27" rx="4" fill="#0d1117"/>
+            <text x="60" y="100" text-anchor="middle" fill="#39d353" font-size="9">Unchanged ✓</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="diagram-section" style="margin-top:0.8rem">
+        <div class="diagram-label">📈 Diagram — Effect of Temperature on Enzyme Activity (Graph)</div>
+        <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="420" height="210" fill="#0d1117"/>
+          <!-- axes -->
+          <line x1="60" y1="170" x2="380" y2="170" stroke="#444c56" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="170" stroke="#444c56" stroke-width="1.5"/>
+          <!-- axis labels -->
+          <text x="220" y="195" text-anchor="middle" fill="#8b949e" font-size="11">Temperature (°C)</text>
+          <text x="18" y="100" fill="#8b949e" font-size="11" transform="rotate(-90,18,100)">Rate of Reaction</text>
+          <!-- x tick labels -->
+          <text x="80" y="184" text-anchor="middle" fill="#8b949e" font-size="9">10</text>
+          <text x="140" y="184" text-anchor="middle" fill="#8b949e" font-size="9">20</text>
+          <text x="200" y="184" text-anchor="middle" fill="#8b949e" font-size="9">30</text>
+          <text x="240" y="184" text-anchor="middle" fill="#f0c040" font-size="9" font-weight="700">37</text>
+          <text x="280" y="184" text-anchor="middle" fill="#8b949e" font-size="9">50</text>
+          <text x="340" y="184" text-anchor="middle" fill="#8b949e" font-size="9">60</text>
+          <!-- bell curve path -->
+          <path d="M60,168 C80,165 100,150 140,110 C170,80 200,42 240,38 C265,38 285,60 300,90 C320,130 350,162 380,168"
+                fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+          <!-- peak marker -->
+          <line x1="240" y1="38" x2="240" y2="170" stroke="#39d353" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <circle cx="240" cy="38" r="5" fill="#39d353"/>
+          <text x="248" y="34" fill="#39d353" font-size="10" font-weight="700">Optimum ~37°C</text>
+          <!-- denaturation label -->
+          <text x="310" y="110" fill="#ff6e6e" font-size="10">Denatured</text>
+          <text x="310" y="122" fill="#ff6e6e" font-size="10">above 45°C</text>
+          <!-- low temp label -->
+          <text x="65" y="140" fill="#8b949e" font-size="9">Low KE</text>
+          <text x="65" y="150" fill="#8b949e" font-size="9">→ slow</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PHOTOSYNTHESIS ══════════════════ -->
+<div class="section" id="photo">
+  <div class="sec-header">
+    <h2>🌿 Photosynthesis <span class="marks-badge major-badge">Major #3 &amp; #4</span></h2>
+    <p>Rate of photosynthesis using hydrogen carbonate indicator / disc method, and effect of limiting factors.</p>
+  </div>
+
+  <div class="concept-box">
+    <strong>Core Idea:</strong> Photosynthesis: CO₂ + H₂O → Glucose + O₂ (using light energy). Plants take in CO₂ and release O₂. The rate can be measured by how quickly CO₂ is absorbed or O₂ is produced. Limiting factors = things that slow photosynthesis when in short supply (light intensity, CO₂ concentration, temperature).
+  </div>
+
+  <div class="prac-card open" id="card-ph1">
+    <div class="prac-header" onclick="toggleCard('card-ph1')">
+      <div class="prac-num major-num">3a</div>
+      <div class="prac-title">Hydrogen Carbonate Indicator Method</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <p style="font-size:0.88rem;margin-bottom:0.7rem">Hydrogen carbonate (hydrogencarbonate) indicator is a pH-sensitive dye that changes colour based on CO₂ levels in solution.</p>
+      <table class="obs-table">
+        <tr><th>CO₂ Level</th><th>Colour</th><th>Meaning</th></tr>
+        <tr><td>High CO₂ (acidic)</td><td class="neg">Yellow</td><td>Respiration happening / no photosynthesis</td></tr>
+        <tr><td>Normal CO₂</td><td style="color:var(--accent-red)">Red (standard)</td><td>Equilibrium / starting colour</td></tr>
+        <tr><td>Low CO₂ (alkaline)</td><td class="pos">Purple</td><td>CO₂ absorbed → photosynthesis occurring</td></tr>
+      </table>
+      <p style="font-size:0.88rem;margin-top:0.6rem">You place a plant (e.g. Elodea weed) in a sealed tube with this indicator and expose it to light. If CO₂ decreases (photosynthesis happening), colour turns purple/magenta.</p>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What does a purple colour in hydrogen carbonate indicator mean?</div>
+          <div class="a">A: It means CO₂ levels have decreased — the plant is actively photosynthesizing and absorbing CO₂ from the solution.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: What control would you set up for this experiment?</div>
+          <div class="a">A: A tube with indicator but NO plant (or a dead plant) kept in same conditions — it should stay red, confirming colour change is due to the plant.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-ph2">
+    <div class="prac-header" onclick="toggleCard('card-ph2')">
+      <div class="prac-num major-num">3b</div>
+      <div class="prac-title">Leaf Disc Method (Rate of Photosynthesis)</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <p style="font-size:0.88rem;margin-bottom:0.7rem">Leaf discs (cut from a leaf) are made to sink in sodium bicarbonate solution by removing air from them with a syringe. As they photosynthesize, they produce O₂ and float to the surface. Time to float = measure of photosynthesis rate.</p>
+      <ol class="step-list">
+        <li>Cut small discs from a leaf using a cork borer. Avoid veins.</li>
+        <li>Place discs in a syringe with sodium bicarbonate solution.</li>
+        <li>Pull plunger to create vacuum — air is removed; discs sink.</li>
+        <li>Place under different light intensities.</li>
+        <li>Count how many discs float in a given time — more floating = faster photosynthesis.</li>
+      </ol>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why do leaf discs sink initially?</div>
+          <div class="a">A: Air spaces in spongy mesophyll are removed using the vacuum of the syringe, making them denser than water, so they sink.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Why do the discs float later?</div>
+          <div class="a">A: As photosynthesis occurs, O₂ gas is produced inside the leaf discs, making them less dense — they float to the surface.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-ph3">
+    <div class="prac-header" onclick="toggleCard('card-ph3')">
+      <div class="prac-num major-num">4</div>
+      <div class="prac-title">Limiting Factors of Photosynthesis (Temperature &amp; CO₂)</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <p style="font-size:0.88rem;margin-bottom:0.7rem">A limiting factor is any factor that, when in short supply, slows the rate of photosynthesis even if other conditions are ideal. The three main limiting factors are: light intensity, CO₂ concentration, and temperature.</p>
+      <table class="obs-table">
+        <tr><th>Factor Increased</th><th>Effect on Rate</th><th>Reason</th></tr>
+        <tr><td>Light intensity ↑</td><td class="pos">Rate increases</td><td>More energy for light reactions</td></tr>
+        <tr><td>CO₂ concentration ↑</td><td class="pos">Rate increases</td><td>More substrate for Calvin cycle (dark reaction)</td></tr>
+        <tr><td>Temperature ↑ (to ~25°C)</td><td class="pos">Rate increases</td><td>Enzymes (e.g. RuBisCO) work faster</td></tr>
+        <tr><td>Temperature above ~40°C</td><td class="neg">Rate falls</td><td>Enzymes start to denature</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why does increasing CO₂ only increase photosynthesis up to a point?</div>
+          <div class="a">A: Because another factor (e.g. light intensity) then becomes limiting. No matter how much CO₂ you add, if there is not enough light, rate cannot increase further.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTOSYNTHESIS DIAGRAMS -->
+  <div class="diagram-section" style="margin-top:1.4rem">
+    <div class="diagram-label">🌿 Diagram — Hydrogen Carbonate Indicator Setup (3 tubes)</div>
+    <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+      <rect width="620" height="200" fill="#0d1117"/>
+      <!-- Tube 1: Dark / no plant (control) → stays red -->
+      <g transform="translate(30,20)">
+        <text x="70" y="12" text-anchor="middle" fill="#8b949e" font-size="10">Control (no plant)</text>
+        <rect x="30" y="18" width="80" height="110" rx="8" fill="#1a0d0d" stroke="#444c56" stroke-width="1.5"/>
+        <rect x="32" y="20" width="76" height="106" rx="7" fill="#c0392b" opacity="0.75"/>
+        <text x="70" y="145" text-anchor="middle" fill="#ff6e6e" font-size="10" font-weight="700">RED</text>
+        <text x="70" y="158" text-anchor="middle" fill="#8b949e" font-size="9">(no change)</text>
+      </g>
+      <!-- Tube 2: Dark + plant → more CO2 → yellow -->
+      <g transform="translate(220,20)">
+        <text x="70" y="12" text-anchor="middle" fill="#8b949e" font-size="10">Dark (respiration only)</text>
+        <rect x="30" y="18" width="80" height="110" rx="8" fill="#1a1a0d" stroke="#444c56" stroke-width="1.5"/>
+        <rect x="32" y="20" width="76" height="106" rx="7" fill="#c0a000" opacity="0.75"/>
+        <!-- plant silhouette -->
+        <text x="70" y="80" text-anchor="middle" fill="#1a1a0d" font-size="26" opacity="0.5">🌿</text>
+        <text x="70" y="145" text-anchor="middle" fill="#f0c040" font-size="10" font-weight="700">YELLOW</text>
+        <text x="70" y="158" text-anchor="middle" fill="#8b949e" font-size="9">(CO₂ increased)</text>
+        <!-- dark shading over tube -->
+        <rect x="32" y="20" width="76" height="106" rx="7" fill="#000" opacity="0.3"/>
+        <text x="70" y="55" text-anchor="middle" fill="#8b949e" font-size="9">DARK</text>
+      </g>
+      <!-- Tube 3: Light + plant → photosynthesis → purple -->
+      <g transform="translate(410,20)">
+        <text x="70" y="12" text-anchor="middle" fill="#8b949e" font-size="10">Light (photosynthesis)</text>
+        <rect x="30" y="18" width="80" height="110" rx="8" fill="#1a0d2a" stroke="#39d353" stroke-width="1.5"/>
+        <rect x="32" y="20" width="76" height="106" rx="7" fill="#7b29c8" opacity="0.75"/>
+        <text x="70" y="80" text-anchor="middle" fill="#1a0d2a" font-size="26" opacity="0.6">🌿</text>
+        <!-- light rays -->
+        <line x1="148" y1="40" x2="112" y2="50" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <line x1="148" y1="60" x2="112" y2="65" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <line x1="148" y1="80" x2="112" y2="80" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <text x="158" y="58" fill="#f0c040" font-size="9">Light</text>
+        <text x="70" y="145" text-anchor="middle" fill="#bc8cff" font-size="10" font-weight="700">PURPLE ✓</text>
+        <text x="70" y="158" text-anchor="middle" fill="#39d353" font-size="9">(CO₂ absorbed)</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="diagram-section" style="margin-top:0.8rem">
+    <div class="diagram-label">🍃 Diagram — Leaf Disc Syringe Method</div>
+    <svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+      <rect width="560" height="180" fill="#0d1117"/>
+      <!-- Step A: Syringe with sunken discs -->
+      <g transform="translate(20,20)">
+        <text x="90" y="12" text-anchor="middle" fill="#8b949e" font-size="10">Step 1: Remove air (vacuum)</text>
+        <!-- syringe barrel -->
+        <rect x="20" y="25" width="110" height="50" rx="5" fill="#1c2333" stroke="#58a6ff" stroke-width="1.5"/>
+        <!-- plunger pulled back -->
+        <rect x="70" y="20" width="12" height="60" rx="2" fill="#444c56"/>
+        <rect x="60" y="17" width="32" height="10" rx="2" fill="#58a6ff"/>
+        <!-- syringe nozzle -->
+        <rect x="130" y="40" width="25" height="20" rx="3" fill="#1c2333" stroke="#58a6ff" stroke-width="1.5"/>
+        <!-- leaf discs sunk (dark green ellipses at bottom) -->
+        <ellipse cx="40" cy="65" rx="8" ry="4" fill="#1a3a1a"/>
+        <ellipse cx="56" cy="65" rx="8" ry="4" fill="#1a3a1a"/>
+        <!-- NaHCO3 solution -->
+        <rect x="22" y="52" width="106" height="22" rx="3" fill="#0a2a3a" opacity="0.7"/>
+        <text x="75" y="63" text-anchor="middle" fill="#3ddbd9" font-size="8">NaHCO₃ solution</text>
+        <!-- arrow down: discs sunk -->
+        <text x="75" y="95" text-anchor="middle" fill="#ff6e6e" font-size="9">Discs SINK (air removed)</text>
+      </g>
+      <!-- Arrow -->
+      <text x="175" y="78" fill="#8b949e" font-size="18">→</text>
+      <!-- Step B: Under light, discs float -->
+      <g transform="translate(195,20)">
+        <text x="90" y="12" text-anchor="middle" fill="#8b949e" font-size="10">Step 2: Expose to light</text>
+        <!-- beaker -->
+        <rect x="20" y="25" width="130" height="100" rx="5" fill="#0a2a3a" stroke="#58a6ff" stroke-width="1.5"/>
+        <!-- light rays -->
+        <line x1="85" y1="15" x2="85" y2="25" stroke="#f0c040" stroke-width="2"/>
+        <line x1="65" y1="18" x2="72" y2="26" stroke="#f0c040" stroke-width="2"/>
+        <line x1="105" y1="18" x2="98" y2="26" stroke="#f0c040" stroke-width="2"/>
+        <text x="85" y="12" text-anchor="middle" fill="#f0c040" font-size="9">💡 Light</text>
+        <!-- floating discs at top with O2 bubbles -->
+        <ellipse cx="55" cy="38" rx="9" ry="5" fill="#39d353"/>
+        <ellipse cx="75" cy="35" rx="9" ry="5" fill="#39d353"/>
+        <ellipse cx="95" cy="38" rx="9" ry="5" fill="#39d353"/>
+        <!-- O2 bubbles -->
+        <circle cx="60" cy="50" r="3" fill="none" stroke="#3ddbd9" stroke-width="1"/>
+        <circle cx="80" cy="48" r="2.5" fill="none" stroke="#3ddbd9" stroke-width="1"/>
+        <circle cx="100" cy="50" r="3" fill="none" stroke="#3ddbd9" stroke-width="1"/>
+        <text x="132" y="42" fill="#3ddbd9" font-size="8">O₂</text>
+        <text x="85" y="115" text-anchor="middle" fill="#39d353" font-size="9" font-weight="700">Discs FLOAT ✓</text>
+        <text x="85" y="126" text-anchor="middle" fill="#8b949e" font-size="8">(O₂ produced by photosynthesis)</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="diagram-section" style="margin-top:0.8rem">
+    <div class="diagram-label">📊 Diagram — Limiting Factors Graph</div>
+    <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+      <rect width="480" height="200" fill="#0d1117"/>
+      <!-- axes -->
+      <line x1="55" y1="170" x2="450" y2="170" stroke="#444c56" stroke-width="1.5"/>
+      <line x1="55" y1="20" x2="55" y2="170" stroke="#444c56" stroke-width="1.5"/>
+      <text x="252" y="192" text-anchor="middle" fill="#8b949e" font-size="11">Light Intensity →</text>
+      <text x="15" y="100" fill="#8b949e" font-size="10" transform="rotate(-90,15,100)">Rate of Photosynthesis</text>
+      <!-- Curve 1: Low CO2 — plateaus early -->
+      <path d="M55,168 C90,155 130,115 175,95 C200,88 220,86 260,86 C300,86 350,86 430,86"
+            fill="none" stroke="#f0c040" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="435" y="84" fill="#f0c040" font-size="9">Low CO₂</text>
+      <!-- Curve 2: High CO2 — plateaus higher -->
+      <path d="M55,168 C90,148 130,100 175,65 C200,50 230,42 270,38 C310,35 370,35 430,35"
+            fill="none" stroke="#39d353" stroke-width="2"/>
+      <text x="435" y="33" fill="#39d353" font-size="9">High CO₂</text>
+      <!-- plateau annotation -->
+      <line x1="260" y1="86" x2="260" y2="170" stroke="#f0c040" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+      <text x="165" y="108" fill="#ff6e6e" font-size="9">Limited by CO₂</text>
+      <text x="305" y="55" fill="#ff6e6e" font-size="9">Limited by</text>
+      <text x="305" y="66" fill="#ff6e6e" font-size="9">temperature</text>
+    </svg>
+  </div>
+
+</div>
+<div class="section" id="minerals">
+  <div class="sec-header">
+    <h2>🌱 Effect of Minerals on Plant Growth <span class="marks-badge major-badge">Major #5</span></h2>
+    <p>Nitrogen and Magnesium — what they do and what happens when they're missing.</p>
+  </div>
+
+  <div class="concept-box">
+    <strong>Core Idea:</strong> Plants need mineral ions from the soil for healthy growth. Two important ones are Nitrogen (N) and Magnesium (Mg). They're absorbed through roots by active transport. Without them, plants show deficiency symptoms.
+  </div>
+
+  <div class="prac-card open" id="card-min1">
+    <div class="prac-header" onclick="toggleCard('card-min1')">
+      <div class="prac-num major-num">5</div>
+      <div class="prac-title">Nitrogen &amp; Magnesium Deficiency in Plants</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <p style="font-size:0.88rem;margin-bottom:0.7rem">Experiment: Grow plants in 3 solutions — (a) complete mineral solution, (b) solution without nitrogen, (c) solution without magnesium. Compare growth after 2–3 weeks.</p>
+
+      <table class="obs-table">
+        <tr><th>Mineral</th><th>Role</th><th>Deficiency Symptom</th></tr>
+        <tr>
+          <td>Nitrogen (N) — as nitrates (NO₃⁻)</td>
+          <td>Needed to make proteins and nucleic acids (DNA, RNA). Essential for cell growth and division.</td>
+          <td class="neg">Stunted growth. Yellow leaves (chlorosis) starting from older leaves. Thin, pale stems.</td>
+        </tr>
+        <tr>
+          <td>Magnesium (Mg) — as Mg²⁺ ions</td>
+          <td>Central atom of chlorophyll molecule. Without Mg, chlorophyll cannot be made.</td>
+          <td class="neg">Yellowing of leaves (chlorosis) — especially younger/middle leaves. Unable to photosynthesize properly.</td>
+        </tr>
+      </table>
+
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="label">Control Setup</div>
+          Plant in complete nutrient solution — all minerals present, grows healthy and green.
+        </div>
+        <div class="info-block">
+          <div class="label">Variable</div>
+          Only one mineral removed at a time — this is a controlled experiment. All other conditions (light, water, temperature) kept same.
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why is magnesium important for plants?</div>
+          <div class="a">A: Magnesium is the central atom in the chlorophyll molecule. Without it, plants cannot make chlorophyll and therefore cannot photosynthesize, leading to yellowing of leaves.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: What symptom appears in nitrogen-deficient plants?</div>
+          <div class="a">A: Stunted growth and yellowing of older leaves (starting from the bottom). This is because nitrogen is needed for protein synthesis and cell growth.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: How do plants absorb mineral ions from soil?</div>
+          <div class="a">A: By active transport — using energy (ATP) from respiration to move ions against the concentration gradient through root hair cells.</div>
+        </div>
+      </div>
+
+      <!-- MINERALS DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">🌱 Diagram — 3 Plants: Complete / −N / −Mg (Comparison)</div>
+        <svg viewBox="0 0 580 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="580" height="200" fill="#0d1117"/>
+          <!-- Plant A: Complete (healthy, tall, green) -->
+          <g transform="translate(40,10)">
+            <text x="65" y="12" text-anchor="middle" fill="#39d353" font-size="10" font-weight="700">Complete</text>
+            <!-- tall stem -->
+            <rect x="62" y="50" width="6" height="110" fill="#2d6a2d"/>
+            <!-- 4 big green leaves -->
+            <ellipse cx="50" cy="65" rx="18" ry="9" fill="#2ea82e" transform="rotate(-30,50,65)"/>
+            <ellipse cx="80" cy="65" rx="18" ry="9" fill="#2ea82e" transform="rotate(30,80,65)"/>
+            <ellipse cx="50" cy="90" rx="16" ry="8" fill="#34b834" transform="rotate(-25,50,90)"/>
+            <ellipse cx="80" cy="90" rx="16" ry="8" fill="#34b834" transform="rotate(25,80,90)"/>
+            <ellipse cx="55" cy="115" rx="14" ry="7" fill="#2ea82e" transform="rotate(-20,55,115)"/>
+            <ellipse cx="75" cy="115" rx="14" ry="7" fill="#2ea82e" transform="rotate(20,75,115)"/>
+            <!-- pot -->
+            <rect x="45" y="160" width="40" height="24" rx="4" fill="#4a3a2a"/>
+            <!-- water surface line -->
+            <line x1="45" y1="168" x2="85" y2="168" stroke="#3ddbd9" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="65" y="192" text-anchor="middle" fill="#8b949e" font-size="9">All minerals</text>
+          </g>
+          <!-- Plant B: No Nitrogen (short, yellow-pale) -->
+          <g transform="translate(210,30)">
+            <text x="65" y="12" text-anchor="middle" fill="#f0c040" font-size="10" font-weight="700">−Nitrogen</text>
+            <!-- short stem -->
+            <rect x="62" y="60" width="5" height="80" fill="#6a6a2a"/>
+            <!-- small, yellowy leaves -->
+            <ellipse cx="52" cy="75" rx="13" ry="7" fill="#a8a020" transform="rotate(-30,52,75)"/>
+            <ellipse cx="78" cy="75" rx="13" ry="7" fill="#a8a020" transform="rotate(30,78,75)"/>
+            <ellipse cx="54" cy="95" rx="11" ry="6" fill="#b8b028" transform="rotate(-25,54,95)"/>
+            <ellipse cx="76" cy="95" rx="11" ry="6" fill="#b8b028" transform="rotate(25,76,95)"/>
+            <!-- pot -->
+            <rect x="45" y="140" width="40" height="24" rx="4" fill="#4a3a2a"/>
+            <line x1="45" y1="148" x2="85" y2="148" stroke="#3ddbd9" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="65" y="175" text-anchor="middle" fill="#f0c040" font-size="9">Stunted + yellow</text>
+            <!-- deficiency cross marker -->
+            <text x="65" y="186" text-anchor="middle" fill="#ff6e6e" font-size="9">❌ No protein synthesis</text>
+          </g>
+          <!-- Plant C: No Magnesium (medium height, interveinal chlorosis) -->
+          <g transform="translate(380,20)">
+            <text x="65" y="12" text-anchor="middle" fill="#bc8cff" font-size="10" font-weight="700">−Magnesium</text>
+            <!-- medium stem -->
+            <rect x="62" y="55" width="5" height="100" fill="#4a6a2a"/>
+            <!-- leaves with yellow patches (interveinal chlorosis) -->
+            <ellipse cx="50" cy="70" rx="16" ry="8" fill="#a8a820" transform="rotate(-30,50,70)"/>
+            <line x1="42" y1="70" x2="58" y2="70" stroke="#2d6a2d" stroke-width="1.5"/><!-- vein stays green -->
+            <ellipse cx="80" cy="70" rx="16" ry="8" fill="#a8a820" transform="rotate(30,80,70)"/>
+            <line x1="72" y1="70" x2="88" y2="70" stroke="#2d6a2d" stroke-width="1.5"/>
+            <ellipse cx="52" cy="95" rx="14" ry="7" fill="#c0c028" transform="rotate(-25,52,95)"/>
+            <line x1="45" y1="95" x2="59" y2="95" stroke="#2d6a2d" stroke-width="1.5"/>
+            <ellipse cx="78" cy="95" rx="14" ry="7" fill="#c0c028" transform="rotate(25,78,95)"/>
+            <line x1="71" y1="95" x2="85" y2="95" stroke="#2d6a2d" stroke-width="1.5"/>
+            <!-- pot -->
+            <rect x="45" y="155" width="40" height="24" rx="4" fill="#4a3a2a"/>
+            <line x1="45" y1="163" x2="85" y2="163" stroke="#3ddbd9" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="65" y="190" text-anchor="middle" fill="#bc8cff" font-size="9">Yellow between veins</text>
+          </g>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="section" id="transpiration">
+  <div class="sec-header">
+    <h2>💧 Transpiration &amp; CO₂ in Exhaled Air <span class="marks-badge major-badge">Major #6 &amp; #7</span></h2>
+    <p>Cobalt chloride paper test for transpiration, and limewater test for exhaled CO₂.</p>
+  </div>
+
+  <div class="concept-box">
+    <strong>Core Idea — Transpiration:</strong> Transpiration is the loss of water vapour from leaves (mainly through stomata). Water evaporates from leaf cells, diffuses out through stomata. Cobalt chloride paper detects water because it changes colour when wet.
+  </div>
+
+  <div class="prac-card open" id="card-tr1">
+    <div class="prac-header" onclick="toggleCard('card-tr1')">
+      <div class="prac-num major-num">6</div>
+      <div class="prac-title">Transpiration — Cobalt Chloride Paper Test</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="label">Cobalt Chloride Paper (dry)</div>
+          <span class="pos">Blue colour</span> — dry condition
+        </div>
+        <div class="info-block">
+          <div class="label">Cobalt Chloride Paper (wet)</div>
+          <span class="neg">Pink colour</span> — water/moisture detected
+        </div>
+      </div>
+      <ol class="step-list">
+        <li>Take a dry blue piece of cobalt chloride paper.</li>
+        <li>Attach it to the upper surface of a leaf and another to the lower surface.</li>
+        <li>Seal it with clear tape (so air can't interfere).</li>
+        <li>Leave for 5–10 minutes and observe colour change.</li>
+      </ol>
+      <p style="font-size:0.88rem;margin-top:0.6rem"><strong>Result:</strong> The paper on the lower surface turns pink faster — because most stomata are on the lower surface of leaves, so more water vapour escapes from there.</p>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What colour change does cobalt chloride paper show when water is present?</div>
+          <div class="a">A: It changes from blue (dry) to pink (wet/moist), indicating presence of water vapour.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Why does the lower surface of the leaf cause faster colour change?</div>
+          <div class="a">A: Most stomata are located on the lower (abaxial) surface of leaves. Water vapour transpires mainly through stomata, so more moisture exits from the lower surface.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: What factors increase the rate of transpiration?</div>
+          <div class="a">A: Higher temperature, lower humidity, higher wind speed, and greater light intensity all increase transpiration rate.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-co2">
+    <div class="prac-header" onclick="toggleCard('card-co2')">
+      <div class="prac-num major-num">7</div>
+      <div class="prac-title">Exhaled Air Contains CO₂ — Limewater Test</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="concept-box" style="margin-top:0">
+        <strong>Core Idea:</strong> During cellular respiration, glucose + oxygen → CO₂ + water + energy. CO₂ is exhaled. Limewater (calcium hydroxide solution) is used to detect CO₂.
+      </div>
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="label">Reagent</div>
+          Limewater = Ca(OH)₂ solution (clear)
+        </div>
+        <div class="info-block">
+          <div class="label">Positive Result</div>
+          <span class="neg">Turns milky/cloudy white</span> — CO₂ present
+        </div>
+      </div>
+      <p style="font-size:0.88rem;margin:0.6rem 0">CO₂ + Ca(OH)₂ → CaCO₃ (calcium carbonate) + H₂O. CaCO₃ is a white precipitate that makes limewater milky.</p>
+      <ol class="step-list">
+        <li>Set up two tubes: one with atmospheric (inhaled) air, one for exhaled air.</li>
+        <li>Bubble atmospheric air through limewater using a pump — stays clear or very slight cloudiness.</li>
+        <li>Breathe out through a straw into limewater — turns milky/cloudy white.</li>
+        <li>Compare: exhaled air has more CO₂.</li>
+      </ol>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why does limewater turn milky when you breathe into it?</div>
+          <div class="a">A: Exhaled air contains CO₂ (from cellular respiration). CO₂ reacts with calcium hydroxide (limewater) to form calcium carbonate, a white precipitate — making it look milky/cloudy.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Is there CO₂ in inhaled air?</div>
+          <div class="a">A: Yes, atmospheric air contains about 0.04% CO₂, but this is very little. Exhaled air contains about 4% CO₂ — about 100 times more.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSPIRATION + LIMEWATER DIAGRAMS -->
+  <div class="diagram-section" style="margin-top:1.4rem">
+    <div class="diagram-label">💧 Diagram — Cobalt Chloride Paper on Leaf (Upper vs Lower Surface)</div>
+    <svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+      <rect width="560" height="180" fill="#0d1117"/>
+      <!-- Leaf shape -->
+      <g transform="translate(90,20)">
+        <ellipse cx="140" cy="70" rx="120" ry="55" fill="#1e4a1e" stroke="#39d353" stroke-width="2"/>
+        <!-- midrib -->
+        <line x1="20" y1="70" x2="260" y2="70" stroke="#2ea82e" stroke-width="2.5"/>
+        <!-- veins -->
+        <line x1="80" y1="70" x2="60" y2="40" stroke="#2ea82e" stroke-width="1.5"/>
+        <line x1="80" y1="70" x2="60" y2="100" stroke="#2ea82e" stroke-width="1.5"/>
+        <line x1="140" y1="70" x2="115" y2="32" stroke="#2ea82e" stroke-width="1.5"/>
+        <line x1="140" y1="70" x2="115" y2="108" stroke="#2ea82e" stroke-width="1.5"/>
+        <line x1="200" y1="70" x2="180" y2="40" stroke="#2ea82e" stroke-width="1.5"/>
+        <line x1="200" y1="70" x2="180" y2="100" stroke="#2ea82e" stroke-width="1.5"/>
+        <!-- Upper surface paper strip (blue - less change) -->
+        <rect x="90" y="20" width="100" height="14" rx="3" fill="#3a6abf" stroke="#58a6ff" stroke-width="1.2"/>
+        <text x="140" y="31" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">UPPER — Blue (slow)</text>
+        <!-- Lower surface paper strip (pink - faster) -->
+        <rect x="90" y="116" width="100" height="14" rx="3" fill="#c0386a" stroke="#ff6e6e" stroke-width="1.5"/>
+        <text x="140" y="127" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">LOWER — PINK ✓ (fast)</text>
+        <!-- stomata dots on lower surface -->
+        <circle cx="110" cy="114" r="2" fill="#8b949e"/>
+        <circle cx="130" cy="113" r="2" fill="#8b949e"/>
+        <circle cx="150" cy="114" r="2" fill="#8b949e"/>
+        <circle cx="170" cy="113" r="2" fill="#8b949e"/>
+        <text x="140" y="148" text-anchor="middle" fill="#8b949e" font-size="8">Stomata (mainly lower surface)</text>
+        <!-- water vapour arrows -->
+        <text x="100" y="107" fill="#3ddbd9" font-size="10">↓ H₂O vapour</text>
+      </g>
+      <!-- Legend -->
+      <rect x="10" y="130" width="12" height="10" rx="2" fill="#3a6abf"/>
+      <text x="26" y="140" fill="#8b949e" font-size="9">Blue = dry</text>
+      <rect x="10" y="148" width="12" height="10" rx="2" fill="#c0386a"/>
+      <text x="26" y="158" fill="#8b949e" font-size="9">Pink = wet (water detected)</text>
+    </svg>
+  </div>
+
+  <div class="diagram-section" style="margin-top:0.8rem">
+    <div class="diagram-label">🫧 Diagram — Limewater Test (Inhaled vs Exhaled Air)</div>
+    <svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+      <rect width="560" height="190" fill="#0d1117"/>
+      <!-- Tube A: Inhaled air pumped through -->
+      <g transform="translate(30,20)">
+        <text x="100" y="12" text-anchor="middle" fill="#8b949e" font-size="10">Tube A: Inhaled Air</text>
+        <!-- conical flask -->
+        <polygon points="60,100 140,100 160,160 40,160" fill="#0a2a3a" stroke="#58a6ff" stroke-width="1.5"/>
+        <rect x="80" y="50" width="40" height="50" rx="3" fill="#0a2a3a" stroke="#58a6ff" stroke-width="1.5"/>
+        <!-- clear limewater -->
+        <polygon points="62,120 138,120 155,158 45,158" fill="#0d4a5a" opacity="0.7"/>
+        <!-- straw / delivery tube -->
+        <rect x="95" y="30" width="10" height="90" rx="3" fill="#444c56"/>
+        <!-- pump -->
+        <rect x="80" y="15" width="40" height="18" rx="4" fill="#2a4a6a" stroke="#58a6ff" stroke-width="1"/>
+        <text x="100" y="27" text-anchor="middle" fill="#58a6ff" font-size="8">Pump</text>
+        <text x="100" y="178" text-anchor="middle" fill="#8b949e" font-size="10">Stays CLEAR</text>
+        <text x="100" y="190" text-anchor="middle" fill="#8b949e" font-size="9">(0.04% CO₂ — tiny)</text>
+      </g>
+      <!-- Tube B: Exhaled air through straw -->
+      <g transform="translate(290,20)">
+        <text x="100" y="12" text-anchor="middle" fill="#8b949e" font-size="10">Tube B: Exhaled Air</text>
+        <!-- conical flask -->
+        <polygon points="60,100 140,100 160,160 40,160" fill="#0a2a2a" stroke="#39d353" stroke-width="1.5"/>
+        <rect x="80" y="50" width="40" height="50" rx="3" fill="#0a2a2a" stroke="#39d353" stroke-width="1.5"/>
+        <!-- milky limewater -->
+        <polygon points="62,120 138,120 155,158 45,158" fill="#cde0e0" opacity="0.8"/>
+        <!-- straw -->
+        <rect x="95" y="20" width="10" height="100" rx="3" fill="#8a8a8a"/>
+        <!-- mouth -->
+        <ellipse cx="100" cy="16" rx="16" ry="8" fill="#a06040" opacity="0.8"/>
+        <text x="100" y="19" text-anchor="middle" fill="#fff" font-size="8">👄</text>
+        <!-- bubbles -->
+        <circle cx="90" cy="108" r="4" fill="none" stroke="#39d353" stroke-width="1.2"/>
+        <circle cx="105" cy="112" r="3" fill="none" stroke="#39d353" stroke-width="1.2"/>
+        <circle cx="118" cy="107" r="3.5" fill="none" stroke="#39d353" stroke-width="1.2"/>
+        <text x="100" y="178" text-anchor="middle" fill="#39d353" font-size="10" font-weight="700">MILKY/CLOUDY ✓</text>
+        <text x="100" y="190" text-anchor="middle" fill="#8b949e" font-size="9">(4% CO₂ → CaCO₃ ppt)</text>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="section" id="co2">
+  <div class="sec-header">
+    <h2>🌬️ Heart Rate &amp; Breathing Rate <span class="marks-badge major-badge">Major #8</span></h2>
+    <p>Effect of exercise on heart rate and breathing rate.</p>
+  </div>
+
+  <div class="concept-box">
+    <strong>Core Idea:</strong> During exercise, muscles need more energy (ATP) → more respiration → more O₂ needed and more CO₂ produced → heart beats faster (to deliver O₂) → breathing rate increases (to take in O₂ and remove CO₂).
+  </div>
+
+  <div class="prac-card open" id="card-hr">
+    <div class="prac-header" onclick="toggleCard('card-hr')">
+      <div class="prac-num major-num">8</div>
+      <div class="prac-title">Exercise and Heart Rate / Breathing Rate</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <ol class="step-list">
+        <li>Measure resting heart rate (pulse at wrist) — count beats per minute. Record.</li>
+        <li>Measure resting breathing rate — count breaths per minute. Record.</li>
+        <li>Do exercise (e.g. step-ups or running) for 2–3 minutes.</li>
+        <li>Immediately measure heart rate and breathing rate again.</li>
+        <li>Measure again after 5 minutes rest — recovery rate.</li>
+      </ol>
+      <table class="obs-table">
+        <tr><th>Condition</th><th>Heart Rate (bpm)</th><th>Breathing Rate (breaths/min)</th></tr>
+        <tr><td>At rest</td><td>~70 bpm</td><td>~15–18 breaths/min</td></tr>
+        <tr><td>After exercise</td><td class="neg">↑ 120–180 bpm</td><td class="neg">↑ 30–40 breaths/min</td></tr>
+        <tr><td>After recovery</td><td class="pos">Returns to normal</td><td class="pos">Returns to normal</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why does heart rate increase during exercise?</div>
+          <div class="a">A: Exercising muscles need more oxygen and glucose for cellular respiration. The heart beats faster to pump more oxygenated blood to the muscles and to remove CO₂ and lactate more quickly.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Why does breathing rate increase during exercise?</div>
+          <div class="a">A: More CO₂ is produced during increased respiration. Rising CO₂ levels in blood are detected by chemoreceptors, which signal the breathing centre in the brain to increase breathing rate to expel CO₂ and inhale more O₂.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: What is "recovery time" and what affects it?</div>
+          <div class="a">A: Recovery time is how long it takes for heart and breathing rate to return to resting levels after exercise. Fitter people have shorter recovery times because their cardiovascular system is more efficient.</div>
+        </div>
+      </div>
+      <div class="tip-box"><strong>⚡ Control Variable:</strong> Same person, same exercise, same time. Independent variable = intensity/duration of exercise. Dependent variable = heart rate and breathing rate.</div>
+
+      <!-- HEART RATE DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">📈 Diagram — Heart Rate Before, During &amp; After Exercise</div>
+        <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="480" height="200" fill="#0d1117"/>
+          <line x1="55" y1="170" x2="450" y2="170" stroke="#444c56" stroke-width="1.5"/>
+          <line x1="55" y1="20" x2="55" y2="170" stroke="#444c56" stroke-width="1.5"/>
+          <text x="252" y="192" text-anchor="middle" fill="#8b949e" font-size="11">Time →</text>
+          <text x="18" y="100" fill="#8b949e" font-size="10" transform="rotate(-90,18,100)">Heart Rate (bpm)</text>
+          <!-- y labels -->
+          <text x="48" y="165" text-anchor="end" fill="#8b949e" font-size="9">70</text>
+          <text x="48" y="110" text-anchor="end" fill="#8b949e" font-size="9">120</text>
+          <text x="48" y="55" text-anchor="end" fill="#8b949e" font-size="9">170</text>
+          <!-- phase lines -->
+          <line x1="170" y1="20" x2="170" y2="170" stroke="#f0c040" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="290" y1="20" x2="290" y2="170" stroke="#f0c040" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+          <text x="112" y="185" text-anchor="middle" fill="#8b949e" font-size="9">Rest</text>
+          <text x="230" y="185" text-anchor="middle" fill="#f0c040" font-size="9">Exercise</text>
+          <text x="370" y="185" text-anchor="middle" fill="#39d353" font-size="9">Recovery</text>
+          <!-- heart rate line -->
+          <path d="M55,158 L170,158 C185,158 195,120 210,80 C220,55 235,42 255,40 C275,40 285,42 290,44 C310,60 340,130 380,155 C410,162 440,163 450,163"
+                fill="none" stroke="#ff6e6e" stroke-width="2.5"/>
+          <!-- peak label -->
+          <circle cx="255" cy="40" r="4" fill="#ff6e6e"/>
+          <text x="262" y="36" fill="#ff6e6e" font-size="9">~160–180 bpm</text>
+          <!-- resting label -->
+          <text x="100" y="150" fill="#8b949e" font-size="9">~70 bpm</text>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="section" id="tropic">
+  <div class="sec-header">
+    <h2>🌻 Tropic &amp; Nervous Responses <span class="marks-badge major-badge">Major #9 &amp; #10</span></h2>
+    <p>Phototropism, geotropism, and reaction time response.</p>
+  </div>
+
+  <div class="concept-box">
+    <strong>Core Idea — Tropisms:</strong> A tropism is a growth response of a plant toward or away from a stimulus. Controlled by a hormone called auxin (IAA). Phototropism = response to light. Geotropism = response to gravity.
+  </div>
+
+  <div class="prac-card open" id="card-trop1">
+    <div class="prac-header" onclick="toggleCard('card-trop1')">
+      <div class="prac-num major-num">9a</div>
+      <div class="prac-title">Phototropism (Response to Light)</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <ol class="step-list">
+        <li>Germinate seedlings (e.g. cress or maize) in a box with a hole on one side (directional light source).</li>
+        <li>Leave for 3–5 days. Observe direction of shoot growth.</li>
+      </ol>
+      <table class="obs-table">
+        <tr><th>Part</th><th>Response</th><th>Reason</th></tr>
+        <tr><td>Shoot (stem)</td><td class="pos">Grows TOWARD light (positive phototropism)</td><td>Auxin moves to the shaded side → that side grows faster → shoot bends toward light</td></tr>
+        <tr><td>Root</td><td class="neg">Grows AWAY from light (negative phototropism)</td><td>Roots are less sensitive to auxin; high auxin on one side inhibits root growth</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: How does auxin cause phototropism?</div>
+          <div class="a">A: Auxin produced at the shoot tip moves to the shaded side. This causes cells on the shaded side to elongate more, so the shoot bends toward the light source.</div>
+        </div>
+      </div>
+
+      <!-- PHOTOTROPISM DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">☀️ Diagram — Phototropism (Auxin Distribution)</div>
+        <svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="560" height="210" fill="#0d1117"/>
+          <!-- Light source arrows from left -->
+          <text x="20" y="105" fill="#f0c040" font-size="18">☀️</text>
+          <line x1="48" y1="80" x2="90" y2="80" stroke="#f0c040" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="48" y1="100" x2="90" y2="100" stroke="#f0c040" stroke-width="2"/>
+          <line x1="48" y1="120" x2="90" y2="120" stroke="#f0c040" stroke-width="2"/>
+          <text x="34" y="145" fill="#f0c040" font-size="9" text-anchor="middle">Light</text>
+
+          <!-- Seedling bending toward light -->
+          <!-- soil -->
+          <rect x="110" y="175" width="100" height="28" rx="4" fill="#3a2a1a"/>
+          <!-- stem bends toward light (curved) -->
+          <path d="M160,175 C160,155 155,130 148,105 C142,85 135,72 128,58" fill="none" stroke="#4a8a4a" stroke-width="6" stroke-linecap="round"/>
+          <!-- tip -->
+          <circle cx="128" cy="55" r="10" fill="#2ea82e"/>
+          <!-- leaves -->
+          <ellipse cx="148" cy="110" rx="20" ry="9" fill="#1e6a1e" transform="rotate(20,148,110)"/>
+          <ellipse cx="152" cy="140" rx="22" ry="10" fill="#1e7a1e" transform="rotate(10,152,140)"/>
+
+          <!-- Auxin distribution annotation -->
+          <!-- shaded side = more auxin = more growth -->
+          <rect x="220" y="50" width="160" height="130" rx="8" fill="#1c2333" stroke="#30363d" stroke-width="1"/>
+          <text x="300" y="68" text-anchor="middle" fill="#8b949e" font-size="10" font-weight="700">Auxin Distribution</text>
+          <!-- light side -->
+          <rect x="232" y="78" width="60" height="90" rx="4" fill="#1a2a3a"/>
+          <text x="262" y="92" text-anchor="middle" fill="#58a6ff" font-size="9">Light side</text>
+          <text x="262" y="105" text-anchor="middle" fill="#8b949e" font-size="9">Less auxin</text>
+          <text x="262" y="118" text-anchor="middle" fill="#ff6e6e" font-size="9">Slower growth</text>
+          <!-- dots (few) -->
+          <circle cx="245" cy="130" r="2" fill="#f0c040"/>
+          <circle cx="262" cy="138" r="2" fill="#f0c040"/>
+          <circle cx="275" cy="128" r="2" fill="#f0c040"/>
+          <!-- shaded side -->
+          <rect x="300" y="78" width="68" height="90" rx="4" fill="#2a3a1a"/>
+          <text x="334" y="92" text-anchor="middle" fill="#39d353" font-size="9">Shaded side</text>
+          <text x="334" y="105" text-anchor="middle" fill="#8b949e" font-size="9">MORE auxin</text>
+          <text x="334" y="118" text-anchor="middle" fill="#39d353" font-size="9">FASTER growth</text>
+          <!-- dots (many) -->
+          <circle cx="310" cy="128" r="2.5" fill="#f0c040"/>
+          <circle cx="322" cy="136" r="2.5" fill="#f0c040"/>
+          <circle cx="334" cy="130" r="2.5" fill="#f0c040"/>
+          <circle cx="346" cy="138" r="2.5" fill="#f0c040"/>
+          <circle cx="358" cy="128" r="2.5" fill="#f0c040"/>
+          <circle cx="316" cy="148" r="2.5" fill="#f0c040"/>
+          <circle cx="340" cy="148" r="2.5" fill="#f0c040"/>
+          <!-- arrow showing bend result -->
+          <text x="300" y="195" text-anchor="middle" fill="#39d353" font-size="10" font-weight="700">∴ Shoot bends TOWARD light ✓</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-trop2">
+    <div class="prac-header" onclick="toggleCard('card-trop2')">
+      <div class="prac-num major-num">9b</div>
+      <div class="prac-title">Geotropism (Response to Gravity)</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <ol class="step-list">
+        <li>Plant seeds in moist cotton wool in a petri dish.</li>
+        <li>Once germinated, rotate the dish 90° — so roots point sideways.</li>
+        <li>Observe direction of growth after 2–3 days.</li>
+      </ol>
+      <table class="obs-table">
+        <tr><th>Part</th><th>Response</th><th>Reason</th></tr>
+        <tr><td>Root</td><td class="pos">Grows DOWN (positive geotropism)</td><td>Auxin accumulates on lower side; inhibits root growth on that side → curves downward toward gravity</td></tr>
+        <tr><td>Shoot</td><td class="neg">Grows UP (negative geotropism)</td><td>Auxin on lower side promotes more growth on that side → curves upward, away from gravity</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why is it important for roots to grow downward?</div>
+          <div class="a">A: Roots grow downward (positive geotropism) to anchor the plant in soil and to reach water and minerals from the soil.</div>
+        </div>
+      </div>
+
+      <!-- GEOTROPISM DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">⬇️ Diagram — Geotropism (Root ↓ Positive / Shoot ↑ Negative)</div>
+        <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="520" height="200" fill="#0d1117"/>
+          <!-- gravity arrow -->
+          <text x="260" y="18" text-anchor="middle" fill="#8b949e" font-size="10">Gravity ↓</text>
+          <line x1="260" y1="22" x2="260" y2="38" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+          <!-- Seed -->
+          <ellipse cx="260" cy="100" rx="18" ry="12" fill="#c08040" stroke="#f0c040" stroke-width="1.5"/>
+          <text x="260" y="104" text-anchor="middle" fill="#f0c040" font-size="8" font-weight="700">SEED</text>
+
+          <!-- Root grows DOWN -->
+          <path d="M260,112 C258,130 256,150 254,175" fill="none" stroke="#8a5a30" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="253" cy="178" r="6" fill="#8a5a30"/>
+          <text x="210" y="183" fill="#39d353" font-size="10" font-weight="700">Root → DOWN ✓</text>
+          <text x="210" y="195" fill="#8b949e" font-size="9">(Positive geotropism)</text>
+          <text x="155" y="155" fill="#8b949e" font-size="8">More auxin</text>
+          <text x="155" y="165" fill="#8b949e" font-size="8">on lower side</text>
+          <text x="155" y="175" fill="#ff6e6e" font-size="8">→ inhibits root</text>
+          <line x1="200" y1="158" x2="245" y2="148" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,3"/>
+
+          <!-- Shoot grows UP -->
+          <path d="M260,88 C262,70 264,50 266,28" fill="none" stroke="#2ea82e" stroke-width="5" stroke-linecap="round"/>
+          <!-- leaf -->
+          <ellipse cx="280" cy="44" rx="16" ry="8" fill="#1e7a1e" transform="rotate(-20,280,44)"/>
+          <text x="310" y="32" fill="#ff6e6e" font-size="10" font-weight="700">Shoot → UP ✓</text>
+          <text x="310" y="44" fill="#8b949e" font-size="9">(Negative geotropism)</text>
+          <text x="310" y="62" fill="#8b949e" font-size="8">More auxin</text>
+          <text x="310" y="72" fill="#8b949e" font-size="8">on lower side</text>
+          <text x="310" y="82" fill="#39d353" font-size="8">→ promotes shoot</text>
+          <line x1="308" y1="65" x2="272" y2="75" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-react">
+    <div class="prac-header" onclick="toggleCard('card-react')">
+      <div class="prac-num major-num">10</div>
+      <div class="prac-title">Reaction Time Response (Nervous Response)</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="concept-box" style="margin-top:0">
+        <strong>Core Idea:</strong> Reaction time is the time between receiving a stimulus and producing a response. It involves the nervous system: Stimulus → Receptor → Sensory neurone → CNS → Motor neurone → Effector → Response.
+      </div>
+      <p style="font-size:0.88rem;margin-bottom:0.6rem"><strong>Ruler Drop Test:</strong></p>
+      <ol class="step-list">
+        <li>One person holds a ruler vertically. The other person's hand is positioned at the bottom (0 cm mark) ready to catch — but NOT touching the ruler.</li>
+        <li>The holder drops the ruler without warning.</li>
+        <li>The catcher catches it as fast as they can. Note the cm reading where caught.</li>
+        <li>Repeat 5 times, take the average. Lower cm = faster reaction time.</li>
+      </ol>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What factors can affect reaction time?</div>
+          <div class="a">A: Fatigue, alcohol/drugs, distractions, age, and practice all affect reaction time. Alcohol slows nerve impulse transmission, increasing reaction time.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: What is a reflex arc? How is it different from a voluntary response?</div>
+          <div class="a">A: A reflex arc is a rapid, automatic response that bypasses the brain: Receptor → Sensory neurone → Relay neurone (in spinal cord) → Motor neurone → Effector. Voluntary responses involve the brain (cerebrum), so they take longer. Reflexes are faster and protective.</div>
+        </div>
+      </div>
+
+      <!-- REFLEX ARC DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">⚡ Diagram — Reflex Arc (Spinal Cord Pathway)</div>
+        <svg viewBox="0 0 620 160" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="620" height="160" fill="#0d1117"/>
+          <!-- nodes -->
+          <!-- Receptor -->
+          <circle cx="40" cy="80" r="22" fill="#1c2a3a" stroke="#58a6ff" stroke-width="2"/>
+          <text x="40" y="77" text-anchor="middle" fill="#58a6ff" font-size="9" font-weight="700">Receptor</text>
+          <text x="40" y="89" text-anchor="middle" fill="#8b949e" font-size="8">(skin)</text>
+          <!-- Sensory neurone arrow -->
+          <line x1="63" y1="80" x2="148" y2="80" stroke="#39d353" stroke-width="2"/>
+          <polygon points="148,76 160,80 148,84" fill="#39d353"/>
+          <text x="105" y="72" text-anchor="middle" fill="#39d353" font-size="8">Sensory</text>
+          <text x="105" y="82" text-anchor="middle" fill="#39d353" font-size="8">neurone</text>
+          <!-- Spinal cord -->
+          <rect x="160" y="55" width="80" height="50" rx="8" fill="#2a1a3a" stroke="#bc8cff" stroke-width="2"/>
+          <text x="200" y="78" text-anchor="middle" fill="#bc8cff" font-size="9" font-weight="700">Relay</text>
+          <text x="200" y="90" text-anchor="middle" fill="#bc8cff" font-size="9" font-weight="700">Neurone</text>
+          <text x="200" y="115" text-anchor="middle" fill="#8b949e" font-size="8">(spinal cord)</text>
+          <!-- Motor neurone arrow -->
+          <line x1="242" y1="80" x2="326" y2="80" stroke="#f0c040" stroke-width="2"/>
+          <polygon points="326,76 338,80 326,84" fill="#f0c040"/>
+          <text x="284" y="72" text-anchor="middle" fill="#f0c040" font-size="8">Motor</text>
+          <text x="284" y="82" text-anchor="middle" fill="#f0c040" font-size="8">neurone</text>
+          <!-- Effector -->
+          <circle cx="360" cy="80" r="22" fill="#1a2a1a" stroke="#39d353" stroke-width="2"/>
+          <text x="360" y="77" text-anchor="middle" fill="#39d353" font-size="9" font-weight="700">Effector</text>
+          <text x="360" y="89" text-anchor="middle" fill="#8b949e" font-size="8">(muscle)</text>
+          <!-- Response arrow -->
+          <line x1="382" y1="80" x2="445" y2="80" stroke="#ff6e6e" stroke-width="2"/>
+          <polygon points="445,76 457,80 445,84" fill="#ff6e6e"/>
+          <!-- Response -->
+          <circle cx="480" cy="80" r="22" fill="#2a1a1a" stroke="#ff6e6e" stroke-width="2"/>
+          <text x="480" y="77" text-anchor="middle" fill="#ff6e6e" font-size="9" font-weight="700">Response</text>
+          <text x="480" y="89" text-anchor="middle" fill="#8b949e" font-size="8">(action)</text>
+          <!-- Stimulus -->
+          <text x="40" y="118" text-anchor="middle" fill="#8b949e" font-size="8">Stimulus</text>
+          <text x="40" y="128" text-anchor="middle" fill="#f0c040" font-size="8">(e.g. pin prick)</text>
+          <!-- Brain bypass note -->
+          <path d="M200,55 C200,30 520,30 480,58" fill="none" stroke="#444c56" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <text x="340" y="22" text-anchor="middle" fill="#444c56" font-size="8">Brain NOT involved in reflex</text>
+          <!-- Voluntary note -->
+          <rect x="525" y="55" width="88" height="50" rx="6" fill="#1c2a1a" stroke="#444c56" stroke-width="1"/>
+          <text x="569" y="72" text-anchor="middle" fill="#8b949e" font-size="8" font-weight="700">Voluntary</text>
+          <text x="569" y="83" text-anchor="middle" fill="#8b949e" font-size="8">response goes</text>
+          <text x="569" y="94" text-anchor="middle" fill="#8b949e" font-size="8">via BRAIN</text>
+          <text x="569" y="105" text-anchor="middle" fill="#ff6e6e" font-size="8">→ slower</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ MINOR PRACTICALS ══════════════════ -->
+<div class="section" id="minor">
+  <div class="sec-header">
+    <h2>🔬 Minor Practicals — Section B <span class="marks-badge minor-badge">Minor #1–7</span></h2>
+    <p>Diffusion, osmosis, seeds, flowers, germination, variation, and ecosystem sampling.</p>
+  </div>
+
+  <div class="prac-card open" id="card-diff">
+    <div class="prac-header" onclick="toggleCard('card-diff')">
+      <div class="prac-num minor-num">1</div>
+      <div class="prac-title">Diffusion — Factors Affecting Rate</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="concept-box" style="margin-top:0">
+        <strong>Core Idea:</strong> Diffusion = movement of molecules from high concentration → low concentration (down a concentration gradient). NO energy needed (passive). Example: O₂ entering blood from lungs.
+      </div>
+      <p style="font-size:0.88rem;margin-bottom:0.6rem">Common experiment: Ammonia gas (strong smell) placed at one end of a glass tube. Hydrochloric acid (HCl) at other end. White smoke (ammonium chloride) forms where they meet — closer to the HCl end because HCl molecules are heavier and diffuse slower.</p>
+      <table class="obs-table">
+        <tr><th>Factor</th><th>Effect on Diffusion Rate</th></tr>
+        <tr><td>Concentration gradient ↑</td><td class="pos">Rate increases</td></tr>
+        <tr><td>Temperature ↑</td><td class="pos">Rate increases (molecules have more energy)</td></tr>
+        <tr><td>Surface area ↑</td><td class="pos">Rate increases</td></tr>
+        <tr><td>Diffusion distance ↑</td><td class="neg">Rate decreases</td></tr>
+        <tr><td>Molecule size ↑</td><td class="neg">Rate decreases</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why does increasing temperature increase diffusion rate?</div>
+          <div class="a">A: Higher temperature gives molecules more kinetic energy, so they move faster and diffuse more quickly across the concentration gradient.</div>
+        </div>
+      </div>
+
+      <!-- DIFFUSION DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">💨 Diagram — Ammonia vs HCl Diffusion in Glass Tube</div>
+        <svg viewBox="0 0 580 130" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="580" height="130" fill="#0d1117"/>
+          <!-- Glass tube -->
+          <rect x="60" y="45" width="460" height="40" rx="6" fill="none" stroke="#58a6ff" stroke-width="2"/>
+          <rect x="62" y="47" width="456" height="36" rx="5" fill="#0a1a2a" opacity="0.6"/>
+          <!-- Cotton wool plugs -->
+          <rect x="60" y="45" width="22" height="40" rx="4" fill="#ddd" opacity="0.7"/>
+          <rect x="498" y="45" width="22" height="40" rx="4" fill="#ddd" opacity="0.7"/>
+          <!-- NH3 molecules (small circles, purple) spreading right -->
+          <circle cx="85" cy="65" r="5" fill="#bc8cff"/><circle cx="100" cy="58" r="4" fill="#bc8cff" opacity="0.85"/>
+          <circle cx="118" cy="70" r="4.5" fill="#bc8cff" opacity="0.8"/><circle cx="140" cy="60" r="4" fill="#bc8cff" opacity="0.7"/>
+          <circle cx="160" cy="72" r="4" fill="#bc8cff" opacity="0.6"/><circle cx="180" cy="63" r="3.5" fill="#bc8cff" opacity="0.5"/>
+          <circle cx="200" cy="70" r="3" fill="#bc8cff" opacity="0.35"/>
+          <!-- HCl molecules (small circles, orange) spreading left -->
+          <circle cx="495" cy="65" r="5" fill="#f0c040"/><circle cx="478" cy="58" r="4" fill="#f0c040" opacity="0.85"/>
+          <circle cx="460" cy="70" r="4.5" fill="#f0c040" opacity="0.8"/><circle cx="440" cy="62" r="4" fill="#f0c040" opacity="0.7"/>
+          <circle cx="420" cy="72" r="3.5" fill="#f0c040" opacity="0.6"/><circle cx="400" cy="64" r="3" fill="#f0c040" opacity="0.45"/>
+          <!-- White smoke / meeting point (closer to HCl side) -->
+          <circle cx="310" cy="65" r="12" fill="#eee" opacity="0.7"/>
+          <circle cx="325" cy="60" r="8" fill="#eee" opacity="0.6"/>
+          <circle cx="298" cy="70" r="7" fill="#eee" opacity="0.5"/>
+          <!-- Labels -->
+          <text x="75" y="100" text-anchor="middle" fill="#bc8cff" font-size="10" font-weight="700">NH₃</text>
+          <text x="75" y="112" text-anchor="middle" fill="#8b949e" font-size="8">(lighter)</text>
+          <text x="510" y="100" text-anchor="middle" fill="#f0c040" font-size="10" font-weight="700">HCl</text>
+          <text x="510" y="112" text-anchor="middle" fill="#8b949e" font-size="8">(heavier)</text>
+          <text x="313" y="100" text-anchor="middle" fill="#eee" font-size="10" font-weight="700">White smoke</text>
+          <text x="313" y="112" text-anchor="middle" fill="#8b949e" font-size="8">NH₄Cl — forms closer to HCl end</text>
+          <line x1="313" y1="78" x2="313" y2="88" stroke="#8b949e" stroke-width="1.2"/>
+          <!-- arrows showing direction -->
+          <line x1="88" y1="42" x2="280" y2="42" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polygon points="280,39 290,42 280,45" fill="#bc8cff"/>
+          <line x1="492" y1="42" x2="340" y2="42" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polygon points="340,39 330,42 340,45" fill="#f0c040"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-osm">
+    <div class="prac-header" onclick="toggleCard('card-osm')">
+      <div class="prac-num minor-num">2</div>
+      <div class="prac-title">Osmosis — Potato Strips</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="concept-box" style="margin-top:0">
+        <strong>Core Idea:</strong> Osmosis = movement of water molecules through a semi-permeable membrane from high water potential (dilute solution) to low water potential (concentrated solution). No energy needed.
+      </div>
+      <ol class="step-list">
+        <li>Cut 3 identical potato strips, measure their length and mass.</li>
+        <li>Place one in distilled water (low solute), one in 0.5M salt solution, one in 1M salt solution (high solute).</li>
+        <li>Leave for 30–60 minutes. Remove, dry gently, re-measure.</li>
+      </ol>
+      <table class="obs-table">
+        <tr><th>Solution</th><th>Water Potential</th><th>Result</th><th>Reason</th></tr>
+        <tr><td>Distilled water</td><td>High (pure water)</td><td class="pos">Potato gets longer/heavier (turgid)</td><td>Water enters potato cells by osmosis</td></tr>
+        <tr><td>Weak salt solution</td><td>Slightly low</td><td>Little change</td><td>Near equilibrium</td></tr>
+        <tr><td>Strong salt solution</td><td>Very low</td><td class="neg">Potato gets shorter/lighter (flaccid/plasmolysed)</td><td>Water leaves potato cells by osmosis</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why does the potato strip become flaccid in salt solution?</div>
+          <div class="a">A: The salt solution has a lower water potential than the potato cell contents. Water moves out of potato cells by osmosis, causing cells to shrink (become flaccid or plasmolysed).</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: How is osmosis different from diffusion?</div>
+          <div class="a">A: Osmosis is specifically the diffusion of water molecules through a semi-permeable membrane. Diffusion can involve any molecules/ions and does not require a membrane.</div>
+        </div>
+      </div>
+
+      <!-- OSMOSIS DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">💧 Diagram — Osmosis: Turgid vs Flaccid Cell + Potato Strip Results</div>
+        <svg viewBox="0 0 580 180" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="580" height="180" fill="#0d1117"/>
+          <!-- Cell in water (turgid) -->
+          <g transform="translate(20,20)">
+            <text x="80" y="12" text-anchor="middle" fill="#39d353" font-size="10" font-weight="700">In Distilled Water</text>
+            <!-- outer solution (water, high WP) -->
+            <rect x="10" y="20" width="140" height="110" rx="6" fill="#0a2a4a"/>
+            <!-- cell wall -->
+            <rect x="30" y="35" width="100" height="80" rx="5" fill="none" stroke="#8a6a30" stroke-width="4"/>
+            <!-- cell membrane (inner) -->
+            <rect x="34" y="39" width="92" height="72" rx="4" fill="#1a3a1a" stroke="#39d353" stroke-width="1.5"/>
+            <!-- vacuole (large, full) -->
+            <rect x="44" y="49" width="72" height="52" rx="5" fill="#0a4a3a"/>
+            <text x="80" y="77" text-anchor="middle" fill="#3ddbd9" font-size="9">Large</text>
+            <text x="80" y="88" text-anchor="middle" fill="#3ddbd9" font-size="9">vacuole</text>
+            <!-- water arrows IN -->
+            <text x="15" y="82" fill="#58a6ff" font-size="12">→</text>
+            <text x="135" y="82" fill="#58a6ff" font-size="12">→</text>
+            <text x="80" y="145" text-anchor="middle" fill="#39d353" font-size="10" font-weight="700">TURGID ✓</text>
+            <text x="80" y="158" text-anchor="middle" fill="#8b949e" font-size="9">Water enters cell</text>
+          </g>
+          <!-- Cell in salt solution (plasmolysed) -->
+          <g transform="translate(210,20)">
+            <text x="80" y="12" text-anchor="middle" fill="#ff6e6e" font-size="10" font-weight="700">In Salt Solution</text>
+            <!-- outer solution (salty, low WP) -->
+            <rect x="10" y="20" width="140" height="110" rx="6" fill="#2a1a0a"/>
+            <!-- salt dots in solution -->
+            <circle cx="20" cy="35" r="2.5" fill="#f0c040"/><circle cx="140" cy="50" r="2.5" fill="#f0c040"/>
+            <circle cx="25" cy="110" r="2.5" fill="#f0c040"/><circle cx="138" cy="110" r="2.5" fill="#f0c040"/>
+            <!-- cell wall (stays rigid) -->
+            <rect x="30" y="35" width="100" height="80" rx="5" fill="none" stroke="#8a6a30" stroke-width="4"/>
+            <!-- cell membrane pulled away (plasmolysed) -->
+            <rect x="44" y="49" width="72" height="52" rx="4" fill="#1a2a1a" stroke="#39d353" stroke-width="1.5"/>
+            <!-- small vacuole -->
+            <rect x="55" y="58" width="50" height="34" rx="4" fill="#0a2a1a"/>
+            <text x="80" y="78" text-anchor="middle" fill="#ff6e6e" font-size="9">Shrunken</text>
+            <!-- water arrows OUT -->
+            <text x="12" y="82" fill="#ff6e6e" font-size="12">←</text>
+            <text x="136" y="82" fill="#ff6e6e" font-size="12">←</text>
+            <text x="80" y="145" text-anchor="middle" fill="#ff6e6e" font-size="10" font-weight="700">FLACCID/PLASMOLYSED</text>
+            <text x="80" y="158" text-anchor="middle" fill="#8b949e" font-size="9">Water leaves cell</text>
+          </g>
+          <!-- Potato strip comparison -->
+          <g transform="translate(400,20)">
+            <text x="80" y="12" text-anchor="middle" fill="#8b949e" font-size="10" font-weight="700">Potato Strip Result</text>
+            <!-- distilled: long strip -->
+            <rect x="15" y="28" width="18" height="80" rx="4" fill="#c0a060"/>
+            <text x="24" y="120" text-anchor="middle" fill="#39d353" font-size="9">Longer</text>
+            <text x="24" y="130" text-anchor="middle" fill="#8b949e" font-size="8">Distilled</text>
+            <!-- salt: short strip -->
+            <rect x="65" y="50" width="18" height="56" rx="4" fill="#8a7050"/>
+            <text x="74" y="120" text-anchor="middle" fill="#ff6e6e" font-size="9">Shorter</text>
+            <text x="74" y="130" text-anchor="middle" fill="#8b949e" font-size="8">Salt soln</text>
+            <!-- equal indicator -->
+            <rect x="115" y="38" width="18" height="68" rx="4" fill="#a08858"/>
+            <text x="124" y="120" text-anchor="middle" fill="#8b949e" font-size="9">~Same</text>
+            <text x="124" y="130" text-anchor="middle" fill="#8b949e" font-size="8">Weak soln</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-seeds">
+    <div class="prac-header" onclick="toggleCard('card-seeds')">
+      <div class="prac-num minor-num">3 &amp; 4</div>
+      <div class="prac-title">Dissect Seeds &amp; Flowers (Monocot vs Dicot)</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <table class="obs-table">
+        <tr><th>Feature</th><th>Monocot (e.g. maize, wheat)</th><th>Dicot (e.g. bean, pea)</th></tr>
+        <tr><td>Cotyledons (seed leaves)</td><td>1 cotyledon</td><td>2 cotyledons</td></tr>
+        <tr><td>Leaf veins</td><td>Parallel</td><td>Branched/network</td></tr>
+        <tr><td>Flower petals</td><td>In 3s (or multiples of 3)</td><td>In 4s or 5s</td></tr>
+        <tr><td>Vascular bundles (stem)</td><td>Scattered</td><td>Arranged in a ring</td></tr>
+        <tr><td>Root type</td><td>Fibrous roots</td><td>Tap root</td></tr>
+      </table>
+      <p style="font-size:0.88rem;margin-top:0.7rem"><strong>Flower dissection:</strong> Parts to identify — Sepal (protects bud), Petal (attracts pollinators), Stamen (anther + filament = male), Carpel/Pistil (stigma + style + ovary = female).</p>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: How can you tell if a seed is a monocot or dicot?</div>
+          <div class="a">A: Count the cotyledons (seed leaves) inside the seed. 1 cotyledon = monocot (e.g. maize). 2 cotyledons = dicot (e.g. bean).</div>
+        </div>
+      </div>
+
+      <!-- SEEDS + FLOWER DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">🌸 Diagram — Flower Structure (Labelled) + Monocot vs Dicot Seeds</div>
+        <svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="620" height="210" fill="#0d1117"/>
+          <!-- ── FLOWER (left half) ── -->
+          <!-- petals -->
+          <ellipse cx="160" cy="95" rx="30" ry="50" fill="#d4548a" opacity="0.7" transform="rotate(-40,160,95)"/>
+          <ellipse cx="195" cy="75" rx="30" ry="50" fill="#e0608a" opacity="0.7" transform="rotate(10,195,75)"/>
+          <ellipse cx="220" cy="110" rx="28" ry="48" fill="#d4548a" opacity="0.7" transform="rotate(60,220,110)"/>
+          <ellipse cx="178" cy="130" rx="28" ry="46" fill="#e8609a" opacity="0.7" transform="rotate(-60,178,130)"/>
+          <!-- sepals (green, behind petals) -->
+          <ellipse cx="150" cy="130" rx="18" ry="32" fill="#2ea82e" opacity="0.6" transform="rotate(-70,150,130)"/>
+          <ellipse cx="230" cy="128" rx="18" ry="32" fill="#2ea82e" opacity="0.6" transform="rotate(70,230,128)"/>
+          <!-- receptacle/stem -->
+          <rect x="187" y="155" width="6" height="40" fill="#2d6a2d"/>
+          <!-- centre / ovary -->
+          <ellipse cx="190" cy="120" rx="22" ry="18" fill="#8a3a10" opacity="0.9"/>
+          <!-- style -->
+          <rect x="188" y="90" width="4" height="30" fill="#c06020"/>
+          <!-- stigma -->
+          <ellipse cx="190" cy="88" rx="10" ry="5" fill="#ff9040"/>
+          <!-- stamen filament + anther -->
+          <line x1="165" y1="115" x2="155" y2="90" stroke="#f0c040" stroke-width="1.5"/>
+          <ellipse cx="153" cy="87" rx="6" ry="4" fill="#f0c040"/>
+          <line x1="215" y1="115" x2="225" y2="90" stroke="#f0c040" stroke-width="1.5"/>
+          <ellipse cx="227" cy="87" rx="6" ry="4" fill="#f0c040"/>
+          <!-- Labels -->
+          <line x1="190" y1="85" x2="240" y2="65" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="244" y="62" fill="#ff9040" font-size="9" font-weight="700">Stigma</text>
+          <line x1="190" y1="105" x2="240" y2="100" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="244" y="103" fill="#c06020" font-size="9" font-weight="700">Style</text>
+          <line x1="190" y1="122" x2="240" y2="128" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="244" y="131" fill="#aa4010" font-size="9" font-weight="700">Ovary (♀)</text>
+          <line x1="153" y1="87" x2="115" y2="75" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="62" y="78" fill="#f0c040" font-size="9" font-weight="700">Anther</text>
+          <text x="62" y="88" fill="#8b949e" font-size="8">Stamen (♂)</text>
+          <line x1="160" y1="80" x2="115" y2="95" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="50" y="108" fill="#d4548a" font-size="9" font-weight="700">Petal</text>
+          <line x1="168" y1="136" x2="115" y2="140" stroke="#8b949e" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="55" y="143" fill="#2ea82e" font-size="9" font-weight="700">Sepal</text>
+
+          <!-- ── SEEDS (right half) ── -->
+          <text x="430" y="22" text-anchor="middle" fill="#8b949e" font-size="10" font-weight="700">Seed Comparison</text>
+          <!-- Monocot seed (maize) -->
+          <g transform="translate(340,35)">
+            <text x="55" y="12" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">Monocot (Maize)</text>
+            <!-- seed outline -->
+            <ellipse cx="55" cy="65" rx="40" ry="55" fill="#c09040" stroke="#f0c040" stroke-width="1.5"/>
+            <!-- 1 cotyledon (scutellum) -->
+            <ellipse cx="55" cy="55" rx="30" ry="40" fill="#a07030" opacity="0.8"/>
+            <text x="55" y="53" text-anchor="middle" fill="#f0c040" font-size="9" font-weight="700">1</text>
+            <text x="55" y="64" text-anchor="middle" fill="#f0c040" font-size="8">Cotyledon</text>
+            <!-- embryo -->
+            <ellipse cx="55" cy="95" rx="12" ry="10" fill="#2ea82e"/>
+            <text x="55" y="118" text-anchor="middle" fill="#8b949e" font-size="8">Embryo</text>
+          </g>
+          <!-- Dicot seed (bean) -->
+          <g transform="translate(480,35)">
+            <text x="55" y="12" text-anchor="middle" fill="#39d353" font-size="10" font-weight="700">Dicot (Bean)</text>
+            <!-- seed outline -->
+            <ellipse cx="55" cy="65" rx="42" ry="55" fill="#8a5030" stroke="#c08040" stroke-width="1.5"/>
+            <!-- 2 cotyledons -->
+            <ellipse cx="42" cy="58" rx="22" ry="36" fill="#a06830" opacity="0.85"/>
+            <ellipse cx="68" cy="58" rx="22" ry="36" fill="#b07838" opacity="0.85"/>
+            <!-- dividing line -->
+            <line x1="55" y1="22" x2="55" y2="94" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="42" y="60" text-anchor="middle" fill="#f0c040" font-size="8" font-weight="700">2</text>
+            <text x="42" y="70" text-anchor="middle" fill="#f0c040" font-size="7">Cotyle-</text>
+            <text x="42" y="79" text-anchor="middle" fill="#f0c040" font-size="7">dons</text>
+            <!-- embryo -->
+            <ellipse cx="55" cy="96" rx="10" ry="8" fill="#2ea82e"/>
+            <text x="55" y="118" text-anchor="middle" fill="#8b949e" font-size="8">Embryo</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-germ">
+    <div class="prac-header" onclick="toggleCard('card-germ')">
+      <div class="prac-num minor-num">5</div>
+      <div class="prac-title">Germination — Epigeal vs Hypogeal</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="concept-box" style="margin-top:0">
+        <strong>Core Idea:</strong> Germination = sprouting of a seed into a seedling. Requires water, oxygen, and suitable temperature. Two types based on where the cotyledon ends up.
+      </div>
+      <table class="obs-table">
+        <tr><th>Type</th><th>Cotyledon Position</th><th>Example</th></tr>
+        <tr><td>Epigeal germination</td><td>Cotyledon rises ABOVE the soil (pushed up by elongating hypocotyl)</td><td>Bean, castor, sunflower</td></tr>
+        <tr><td>Hypogeal germination</td><td>Cotyledon stays BELOW the soil (epicotyl elongates; pushes shoot up)</td><td>Maize, pea, wheat</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What conditions are needed for germination?</div>
+          <div class="a">A: Water (to activate enzymes and soften seed coat), oxygen (for aerobic respiration to provide energy), and suitable temperature (for enzyme activity). Light is NOT generally needed for germination itself.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Difference between epigeal and hypogeal germination?</div>
+          <div class="a">A: In epigeal germination, the cotyledons are carried above the soil surface (hypocotyl elongates). In hypogeal germination, cotyledons remain underground (epicotyl elongates to push the shoot upward).</div>
+        </div>
+      </div>
+
+      <!-- GERMINATION DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">🌱 Diagram — Epigeal vs Hypogeal Germination</div>
+        <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="560" height="200" fill="#0d1117"/>
+          <!-- Soil line both halves -->
+          <rect x="20" y="120" width="230" height="60" rx="4" fill="#3a2a14"/>
+          <rect x="310" y="120" width="230" height="60" rx="4" fill="#3a2a14"/>
+
+          <!-- EPIGEAL (left) -->
+          <text x="135" y="18" text-anchor="middle" fill="#58a6ff" font-size="11" font-weight="700">EPIGEAL (Bean)</text>
+          <!-- hypocotyl (long, pushes up) -->
+          <path d="M135,148 C133,130 130,110 128,90" fill="none" stroke="#8a5a30" stroke-width="5" stroke-linecap="round"/>
+          <!-- cotyledons ABOVE soil -->
+          <ellipse cx="118" cy="82" rx="16" ry="9" fill="#c09040" transform="rotate(-20,118,82)"/>
+          <ellipse cx="138" cy="80" rx="16" ry="9" fill="#c09040" transform="rotate(20,138,80)"/>
+          <!-- first true leaf -->
+          <ellipse cx="128" cy="58" rx="14" ry="7" fill="#2ea82e" transform="rotate(-5,128,58)"/>
+          <!-- root -->
+          <path d="M136,152 C138,160 142,172 145,178" fill="none" stroke="#6a4020" stroke-width="3"/>
+          <!-- labels -->
+          <text x="82" y="80" fill="#f0c040" font-size="9" text-anchor="end">Cotyledons</text>
+          <text x="82" y="90" fill="#f0c040" font-size="9" text-anchor="end">ABOVE soil ↑</text>
+          <line x1="85" y1="83" x2="116" y2="83" stroke="#f0c040" stroke-width="1" stroke-dasharray="2,2"/>
+          <text x="170" y="105" fill="#58a6ff" font-size="9">Hypocotyl</text>
+          <text x="170" y="115" fill="#8b949e" font-size="8">elongates</text>
+          <text x="135" y="190" text-anchor="middle" fill="#39d353" font-size="9">e.g. Bean, Sunflower</text>
+
+          <!-- HYPOGEAL (right) -->
+          <text x="425" y="18" text-anchor="middle" fill="#39d353" font-size="11" font-weight="700">HYPOGEAL (Maize)</text>
+          <!-- epicotyl (long, pushes shoot up) -->
+          <path d="M425,142 C423,120 420,100 418,76" fill="none" stroke="#2ea82e" stroke-width="5" stroke-linecap="round"/>
+          <!-- plumule / first leaf above -->
+          <ellipse cx="410" cy="66" rx="16" ry="8" fill="#34c834" transform="rotate(-15,410,66)"/>
+          <ellipse cx="426" cy="62" rx="14" ry="7" fill="#2ea82e" transform="rotate(10,426,62)"/>
+          <!-- cotyledon stays BELOW soil -->
+          <ellipse cx="430" cy="148" rx="22" ry="10" fill="#c09040"/>
+          <text x="460" y="152" fill="#f0c040" font-size="9">Cotyledon</text>
+          <text x="460" y="162" fill="#f0c040" font-size="9">stays below ↓</text>
+          <!-- root -->
+          <path d="M426,158 C428,166 432,177 435,183" fill="none" stroke="#6a4020" stroke-width="3"/>
+          <!-- label epicotyl -->
+          <text x="382" y="105" fill="#39d353" font-size="9" text-anchor="end">Epicotyl</text>
+          <text x="382" y="115" fill="#8b949e" font-size="8" text-anchor="end">elongates</text>
+          <text x="425" y="190" text-anchor="middle" fill="#39d353" font-size="9">e.g. Maize, Pea, Wheat</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-var">
+    <div class="prac-header" onclick="toggleCard('card-var')">
+      <div class="prac-num minor-num">6</div>
+      <div class="prac-title">Continuous &amp; Discontinuous Variation</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <table class="obs-table">
+        <tr><th>Type</th><th>Description</th><th>Example</th><th>Graph Type</th></tr>
+        <tr><td>Continuous variation</td><td>Shows a range of values between two extremes — no distinct categories</td><td>Human height, body mass, foot length</td><td class="pos">Normal distribution (bell curve)</td></tr>
+        <tr><td>Discontinuous variation</td><td>Shows distinct separate categories with no in-between values</td><td>Blood groups (A, B, AB, O), tongue rolling (can/cannot), earlobe type</td><td class="pos">Bar chart (separate bars)</td></tr>
+      </table>
+      <p style="font-size:0.88rem;margin-top:0.6rem"><strong>Practical:</strong> Measure height of 30+ classmates → plot histogram (continuous). Survey tongue-rolling → plot bar chart (discontinuous).</p>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Is tongue rolling continuous or discontinuous variation?</div>
+          <div class="a">A: Discontinuous — you either can or cannot roll your tongue. There are only two distinct categories with no intermediate values.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: What type of graph is used for continuous variation?</div>
+          <div class="a">A: A histogram (bars touching each other) or line graph, because values form a continuous range. Discontinuous variation is shown with a bar chart (bars separated).</div>
+        </div>
+      </div>
+
+      <!-- VARIATION GRAPHS DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">📊 Diagram — Continuous (Histogram) vs Discontinuous (Bar Chart)</div>
+        <svg viewBox="0 0 560 185" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="560" height="185" fill="#0d1117"/>
+          <!-- CONTINUOUS (left) -->
+          <text x="130" y="16" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">Continuous — Height (cm)</text>
+          <!-- axes -->
+          <line x1="30" y1="150" x2="250" y2="150" stroke="#444c56" stroke-width="1.5"/>
+          <line x1="30" y1="30" x2="30" y2="150" stroke="#444c56" stroke-width="1.5"/>
+          <text x="140" y="170" text-anchor="middle" fill="#8b949e" font-size="9">Height →</text>
+          <text x="18" y="95" fill="#8b949e" font-size="9" transform="rotate(-90,18,95)">Freq</text>
+          <!-- bell curve bars (touching = histogram) -->
+          <rect x="32" y="140" width="22" height="10" fill="#1a3a6a"/>
+          <rect x="54" y="128" width="22" height="22" fill="#1e4a8a"/>
+          <rect x="76" y="110" width="22" height="40" fill="#2258aa"/>
+          <rect x="98" y="90" width="22" height="60" fill="#2868ca"/>
+          <rect x="120" y="75" width="22" height="75" fill="#3878e0"/>
+          <rect x="142" y="90" width="22" height="60" fill="#2868ca"/>
+          <rect x="164" y="110" width="22" height="40" fill="#2258aa"/>
+          <rect x="186" y="128" width="22" height="22" fill="#1e4a8a"/>
+          <rect x="208" y="140" width="22" height="10" fill="#1a3a6a"/>
+          <!-- normal curve overlay -->
+          <path d="M32,150 C50,148 65,130 90,110 C110,95 120,74 131,73 C142,72 150,93 170,108 C192,128 215,148 232,150"
+                fill="none" stroke="#58a6ff" stroke-width="2"/>
+          <text x="130" y="60" text-anchor="middle" fill="#58a6ff" font-size="9">Bell curve</text>
+          <text x="130" y="178" text-anchor="middle" fill="#39d353" font-size="9">Bars TOUCH (histogram)</text>
+
+          <!-- DISCONTINUOUS (right) -->
+          <text x="420" y="16" text-anchor="middle" fill="#f0c040" font-size="10" font-weight="700">Discontinuous — Blood Groups</text>
+          <!-- axes -->
+          <line x1="310" y1="150" x2="540" y2="150" stroke="#444c56" stroke-width="1.5"/>
+          <line x1="310" y1="30" x2="310" y2="150" stroke="#444c56" stroke-width="1.5"/>
+          <text x="420" y="170" text-anchor="middle" fill="#8b949e" font-size="9">Blood Group →</text>
+          <!-- separate bars with gaps -->
+          <rect x="322" y="90" width="34" height="60" fill="#3a6abf"/>
+          <text x="339" y="163" text-anchor="middle" fill="#8b949e" font-size="9">A</text>
+          <rect x="370" y="75" width="34" height="75" fill="#2a5aaf"/>
+          <text x="387" y="163" text-anchor="middle" fill="#8b949e" font-size="9">B</text>
+          <rect x="418" y="110" width="34" height="40" fill="#3a6abf"/>
+          <text x="435" y="163" text-anchor="middle" fill="#8b949e" font-size="9">AB</text>
+          <rect x="466" y="55" width="34" height="95" fill="#2a5aaf"/>
+          <text x="483" y="163" text-anchor="middle" fill="#8b949e" font-size="9">O</text>
+          <text x="420" y="178" text-anchor="middle" fill="#f0c040" font-size="9">Bars SEPARATE (bar chart)</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-eco">
+    <div class="prac-header" onclick="toggleCard('card-eco')">
+      <div class="prac-num minor-num">7</div>
+      <div class="prac-title">Ecosystem Study — Quadrat / Sampling Method</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="concept-box" style="margin-top:0">
+        <strong>Core Idea:</strong> A quadrat is a square frame (e.g. 1m × 1m) used to sample plants or slow-moving animals in a habitat. You can't count every organism in a large area, so you sample random areas and estimate the whole population.
+      </div>
+      <ol class="step-list">
+        <li>Place a 1m × 1m quadrat frame randomly on the ground (using random number table for coordinates).</li>
+        <li>Count and record all the organisms (e.g. plant species) within the quadrat.</li>
+        <li>Repeat at multiple random positions across the area.</li>
+        <li>Calculate mean (average) count per quadrat.</li>
+        <li>Multiply by total area ÷ quadrat area to estimate total population.</li>
+      </ol>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Why must quadrats be placed randomly?</div>
+          <div class="a">A: Random placement prevents bias. If you chose where to place quadrats, you might unconsciously pick areas with more/fewer organisms, giving an unrepresentative sample.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Why use many quadrats instead of just one?</div>
+          <div class="a">A: More quadrats give a more reliable average and reduce the effect of random variation in any one area. A single quadrat may not represent the whole habitat.</div>
+        </div>
+      </div>
+
+      <!-- QUADRAT DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">🌾 Diagram — Quadrat Sampling in a Field</div>
+        <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="520" height="190" fill="#0d1117"/>
+          <!-- field area -->
+          <rect x="20" y="20" width="340" height="155" rx="6" fill="#1a2a14" stroke="#2ea82e" stroke-width="1.5"/>
+          <text x="190" y="38" text-anchor="middle" fill="#2ea82e" font-size="10" opacity="0.6">Field / Habitat (large area)</text>
+          <!-- random plants dotted around -->
+          <text x="40" y="65" fill="#39d353" font-size="10">✿</text><text x="80" y="90" fill="#39d353" font-size="8">✿</text>
+          <text x="130" y="55" fill="#2ea82e" font-size="11">✿</text><text x="200" y="75" fill="#39d353" font-size="9">✿</text>
+          <text x="260" y="60" fill="#2ea82e" font-size="10">✿</text><text x="310" y="95" fill="#39d353" font-size="8">✿</text>
+          <text x="55" y="130" fill="#2ea82e" font-size="9">✿</text><text x="100" y="150" fill="#39d353" font-size="10">✿</text>
+          <text x="170" y="140" fill="#2ea82e" font-size="8">✿</text><text x="240" y="155" fill="#39d353" font-size="11">✿</text>
+          <text x="290" y="140" fill="#2ea82e" font-size="9">✿</text><text x="330" y="55" fill="#39d353" font-size="8">✿</text>
+          <text x="145" y="110" fill="#2ea82e" font-size="8">✿</text><text x="220" y="120" fill="#39d353" font-size="10">✿</text>
+          <!-- Quadrat 1 (highlighted, with count) -->
+          <rect x="50" y="50" width="70" height="70" fill="none" stroke="#f0c040" stroke-width="2.5"/>
+          <text x="85" y="130" text-anchor="middle" fill="#f0c040" font-size="9" font-weight="700">Q1: 4 plants</text>
+          <!-- Quadrat 2 -->
+          <rect x="185" y="95" width="70" height="70" fill="none" stroke="#f0c040" stroke-width="2" stroke-dasharray="4,3" opacity="0.7"/>
+          <text x="220" y="178" text-anchor="middle" fill="#f0c040" font-size="9">Q2: 3 plants</text>
+          <!-- Quadrat 3 -->
+          <rect x="265" y="42" width="70" height="70" fill="none" stroke="#f0c040" stroke-width="2" stroke-dasharray="4,3" opacity="0.5"/>
+          <text x="300" y="36" text-anchor="middle" fill="#f0c040" font-size="9">Q3: 2 plants</text>
+          <!-- 1m label -->
+          <line x1="50" y1="47" x2="120" y2="47" stroke="#f0c040" stroke-width="1" marker-end="url(#arr)"/>
+          <text x="85" y="44" text-anchor="middle" fill="#f0c040" font-size="8">1 m</text>
+          <!-- formula -->
+          <rect x="375" y="30" width="135" height="80" rx="6" fill="#1c2333" stroke="#30363d"/>
+          <text x="442" y="48" text-anchor="middle" fill="#8b949e" font-size="9" font-weight="700">Estimation Formula</text>
+          <text x="442" y="65" text-anchor="middle" fill="#3ddbd9" font-size="9">Mean = (4+3+2)÷3</text>
+          <text x="442" y="78" text-anchor="middle" fill="#39d353" font-size="9">= 3 plants/m²</text>
+          <text x="442" y="93" text-anchor="middle" fill="#8b949e" font-size="8">× total area = estimate</text>
+          <text x="442" y="125" text-anchor="middle" fill="#8b949e" font-size="9">Random placement</text>
+          <text x="442" y="138" text-anchor="middle" fill="#8b949e" font-size="9">→ avoids bias ✓</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ MICROSCOPE ══════════════════ -->
+<div class="section" id="microscope">
+  <div class="sec-header">
+    <h2>🔭 Microscope &amp; Cell/Tissue Studies <span class="marks-badge minor-badge">Minor #8–10</span></h2>
+    <p>Protista, animal cells, plant cells, animal tissues, and plant tissues.</p>
+  </div>
+
+  <div class="prac-card open" id="card-mic1">
+    <div class="prac-header" onclick="toggleCard('card-mic1')">
+      <div class="prac-num minor-num">8</div>
+      <div class="prac-title">Microscope — Protista &amp; Cells</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <table class="obs-table">
+        <tr><th>Organism / Cell</th><th>Key Features to Observe</th></tr>
+        <tr><td>Amoeba</td><td>Irregular shape, pseudopodia (false feet for movement), no fixed shape</td></tr>
+        <tr><td>Paramecium</td><td>Slipper-shaped, covered in cilia (hair-like), oral groove visible</td></tr>
+        <tr><td>Volvox</td><td>Spherical colony of cells, green (chlorophyll), flagella for movement</td></tr>
+        <tr><td>Euglena</td><td>Single flagellum, eyespot (detects light), chloroplasts (green)</td></tr>
+        <tr><td>Chlamydomonas</td><td>Round, 2 flagella, single large chloroplast, eyespot</td></tr>
+        <tr><td>Human cheek cell (animal)</td><td>Irregular flat shape, cell membrane, cytoplasm, nucleus. No cell wall, no chloroplasts.</td></tr>
+        <tr><td>Onion epidermis (plant)</td><td>Rectangular shape, cell wall, large central vacuole, nucleus. No chloroplasts (no green).</td></tr>
+      </table>
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="label">Stain for Cheek Cell</div>
+          Methylene blue — stains nucleus dark blue, makes it visible
+        </div>
+        <div class="info-block">
+          <div class="label">Stain for Onion Cell</div>
+          Iodine solution — stains nucleus and cytoplasm, makes cell walls visible
+        </div>
+      </div>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Name three differences between a human cheek cell and an onion epidermal cell.</div>
+          <div class="a">A: (1) Onion cell has a cell wall; cheek cell does not. (2) Onion cell has a large vacuole; cheek cell has a small or no vacuole. (3) Cheek cell is irregular; onion cell is rectangular/box-like.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: How do you prepare a temporary slide of onion epidermis?</div>
+          <div class="a">A: Peel a thin layer of onion epidermis, place on a glass slide with a drop of water, add a drop of iodine stain, lower a coverslip at an angle to avoid air bubbles, observe under microscope.</div>
+        </div>
+      </div>
+
+      <!-- CELL DIAGRAMS -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">🔬 Diagram — Protista (5 organisms) labelled</div>
+        <svg viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="620" height="170" fill="#0d1117"/>
+          <!-- Amoeba -->
+          <g transform="translate(10,15)">
+            <text x="55" y="12" text-anchor="middle" fill="#58a6ff" font-size="9" font-weight="700">Amoeba</text>
+            <path d="M55,70 C35,55 20,65 25,80 C15,90 20,110 40,108 C50,125 75,120 85,105 C100,110 105,90 95,78 C108,65 95,50 80,55 C72,45 62,48 55,70Z" fill="#1a3a5a" stroke="#58a6ff" stroke-width="1.5"/>
+            <!-- nucleus -->
+            <ellipse cx="58" cy="80" rx="14" ry="10" fill="#2858aa"/>
+            <text x="58" y="83" text-anchor="middle" fill="#fff" font-size="7">N</text>
+            <!-- pseudopodia labels -->
+            <text x="18" y="75" fill="#8b949e" font-size="7" text-anchor="end">Pseudo-</text>
+            <text x="18" y="83" fill="#8b949e" font-size="7" text-anchor="end">podia</text>
+            <line x1="19" y1="78" x2="28" y2="78" stroke="#8b949e" stroke-width="1"/>
+          </g>
+          <!-- Paramecium -->
+          <g transform="translate(130,15)">
+            <text x="52" y="12" text-anchor="middle" fill="#39d353" font-size="9" font-weight="700">Paramecium</text>
+            <ellipse cx="52" cy="78" rx="32" ry="52" fill="#1a4a2a" stroke="#39d353" stroke-width="1.5"/>
+            <!-- cilia -->
+            <line x1="20" y1="50" x2="14" y2="43" stroke="#39d353" stroke-width="1"/><line x1="20" y1="65" x2="13" y2="60" stroke="#39d353" stroke-width="1"/>
+            <line x1="20" y1="80" x2="13" y2="78" stroke="#39d353" stroke-width="1"/><line x1="20" y1="95" x2="13" y2="95" stroke="#39d353" stroke-width="1"/>
+            <line x1="20" y1="108" x2="14" y2="113" stroke="#39d353" stroke-width="1"/>
+            <line x1="84" y1="50" x2="90" y2="43" stroke="#39d353" stroke-width="1"/><line x1="84" y1="65" x2="91" y2="60" stroke="#39d353" stroke-width="1"/>
+            <line x1="84" y1="80" x2="91" y2="78" stroke="#39d353" stroke-width="1"/><line x1="84" y1="95" x2="91" y2="95" stroke="#39d353" stroke-width="1"/>
+            <line x1="84" y1="108" x2="90" y2="113" stroke="#39d353" stroke-width="1"/>
+            <!-- nucleus -->
+            <ellipse cx="52" cy="70" rx="12" ry="8" fill="#2a7a4a"/>
+            <!-- oral groove -->
+            <path d="M38,75 Q52,85 66,78" fill="none" stroke="#1a7a3a" stroke-width="2"/>
+            <text x="75" y="90" fill="#8b949e" font-size="7">Oral groove</text>
+            <line x1="74" y1="87" x2="63" y2="82" stroke="#8b949e" stroke-width="1"/>
+          </g>
+          <!-- Volvox -->
+          <g transform="translate(255,15)">
+            <text x="52" y="12" text-anchor="middle" fill="#3ddbd9" font-size="9" font-weight="700">Volvox</text>
+            <circle cx="52" cy="78" r="48" fill="none" stroke="#3ddbd9" stroke-width="1.5"/>
+            <!-- cells on surface -->
+            <circle cx="52" cy="30" r="6" fill="#1a5a3a"/><circle cx="80" cy="45" r="6" fill="#1a5a3a"/>
+            <circle cx="95" cy="75" r="6" fill="#1a5a3a"/><circle cx="80" cy="108" r="6" fill="#1a5a3a"/>
+            <circle cx="52" cy="125" r="6" fill="#1a5a3a"/><circle cx="24" cy="108" r="6" fill="#1a5a3a"/>
+            <circle cx="9" cy="75" r="6" fill="#1a5a3a"/><circle cx="24" cy="45" r="6" fill="#1a5a3a"/>
+            <!-- flagella on some cells -->
+            <line x1="52" y1="24" x2="46" y2="16" stroke="#3ddbd9" stroke-width="1"/><line x1="52" y1="24" x2="58" y2="16" stroke="#3ddbd9" stroke-width="1"/>
+            <line x1="80" y1="39" x2="76" y2="31" stroke="#3ddbd9" stroke-width="1"/><line x1="80" y1="39" x2="85" y2="33" stroke="#3ddbd9" stroke-width="1"/>
+            <!-- daughter colonies inside -->
+            <circle cx="52" cy="78" r="14" fill="#1a4a2a" stroke="#3ddbd9" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="52" y="81" text-anchor="middle" fill="#3ddbd9" font-size="7">Daughter</text>
+            <text x="90" y="150" fill="#8b949e" font-size="7">Colony</text>
+          </g>
+          <!-- Euglena -->
+          <g transform="translate(375,15)">
+            <text x="45" y="12" text-anchor="middle" fill="#f0c040" font-size="9" font-weight="700">Euglena</text>
+            <ellipse cx="45" cy="80" rx="22" ry="50" fill="#1a4a1a" stroke="#f0c040" stroke-width="1.5"/>
+            <!-- flagellum -->
+            <path d="M45,30 C38,18 50,10 44,2" fill="none" stroke="#f0c040" stroke-width="2"/>
+            <!-- eyespot -->
+            <circle cx="45" cy="38" r="5" fill="#e03020"/>
+            <text x="73" y="40" fill="#8b949e" font-size="7">Eyespot</text>
+            <line x1="72" y1="38" x2="51" y2="38" stroke="#8b949e" stroke-width="1"/>
+            <!-- chloroplast -->
+            <ellipse cx="42" cy="70" rx="10" ry="18" fill="#2ea82e" opacity="0.8"/>
+            <text x="73" y="72" fill="#8b949e" font-size="7">Chloro-</text>
+            <text x="73" y="81" fill="#8b949e" font-size="7">plast</text>
+            <line x1="72" y1="72" x2="53" y2="70" stroke="#8b949e" stroke-width="1"/>
+            <!-- nucleus -->
+            <ellipse cx="45" cy="95" rx="10" ry="8" fill="#3a6a8a"/>
+          </g>
+          <!-- Chlamydomonas -->
+          <g transform="translate(475,15)">
+            <text x="55" y="12" text-anchor="middle" fill="#bc8cff" font-size="9" font-weight="700">Chlamydomonas</text>
+            <ellipse cx="55" cy="80" rx="30" ry="40" fill="#1a3a2a" stroke="#bc8cff" stroke-width="1.5"/>
+            <!-- 2 flagella -->
+            <path d="M45,40 C40,28 42,18 36,8" fill="none" stroke="#bc8cff" stroke-width="1.5"/>
+            <path d="M65,40 C70,28 68,18 74,8" fill="none" stroke="#bc8cff" stroke-width="1.5"/>
+            <!-- cup-shaped chloroplast -->
+            <path d="M28,80 C28,60 40,52 55,52 C70,52 82,60 82,80 C82,95 70,105 55,107 C40,105 28,95 28,80Z" fill="#2a8a2a" opacity="0.6"/>
+            <!-- eyespot -->
+            <circle cx="55" cy="58" r="4" fill="#e03020"/>
+            <!-- nucleus -->
+            <circle cx="55" cy="82" r="9" fill="#2a5a8a"/>
+            <text x="55" y="85" text-anchor="middle" fill="#fff" font-size="7">N</text>
+            <text x="55" y="155" text-anchor="middle" fill="#8b949e" font-size="7">2 flagella + eyespot</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="diagram-section" style="margin-top:0.8rem">
+        <div class="diagram-label">🧫 Diagram — Animal Cell (Cheek) vs Plant Cell (Onion) — Labelled</div>
+        <svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="560" height="180" fill="#0d1117"/>
+          <!-- Animal cell (cheek) - irregular -->
+          <g transform="translate(20,20)">
+            <text x="110" y="14" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">Human Cheek Cell (Animal)</text>
+            <path d="M50,80 C48,55 65,40 90,42 C115,38 145,45 158,65 C175,80 170,110 155,125 C140,142 115,148 90,142 C62,138 48,112 50,80Z"
+                  fill="#1a2a3a" stroke="#58a6ff" stroke-width="2"/>
+            <!-- cytoplasm fill -->
+            <path d="M52,80 C50,58 66,44 90,46 C113,42 142,48 155,67 C171,82 166,110 152,124 C138,140 114,145 90,139 C63,135 50,111 52,80Z"
+                  fill="#0a2040" opacity="0.7"/>
+            <!-- nucleus -->
+            <ellipse cx="95" cy="88" rx="28" ry="22" fill="#1a3a6a" stroke="#58a6ff" stroke-width="1.5"/>
+            <text x="95" y="92" text-anchor="middle" fill="#58a6ff" font-size="9">Nucleus</text>
+            <!-- labels -->
+            <line x1="52" y1="75" x2="15" y2="60" stroke="#8b949e" stroke-width="1"/>
+            <text x="12" y="55" fill="#8b949e" font-size="8" text-anchor="end">Cell membrane</text>
+            <line x1="80" y1="130" x2="60" y2="155" stroke="#8b949e" stroke-width="1"/>
+            <text x="58" y="162" fill="#8b949e" font-size="8" text-anchor="middle">Cytoplasm</text>
+            <text x="110" y="162" fill="#ff6e6e" font-size="8">✗ No cell wall</text>
+            <text x="110" y="172" fill="#ff6e6e" font-size="8">✗ No chloroplasts</text>
+          </g>
+          <!-- Plant cell (onion) - rectangular -->
+          <g transform="translate(290,20)">
+            <text x="110" y="14" text-anchor="middle" fill="#39d353" font-size="10" font-weight="700">Onion Epidermal Cell (Plant)</text>
+            <!-- cell wall (thick outer rect) -->
+            <rect x="30" y="28" width="160" height="110" rx="4" fill="none" stroke="#8a6a30" stroke-width="5"/>
+            <!-- cell membrane (inner) -->
+            <rect x="34" y="32" width="152" height="102" rx="3" fill="#0a2a1a" stroke="#39d353" stroke-width="1.5"/>
+            <!-- large central vacuole -->
+            <rect x="50" y="46" width="120" height="74" rx="5" fill="#0a3a2a"/>
+            <text x="110" y="86" text-anchor="middle" fill="#3ddbd9" font-size="9">Large Central Vacuole</text>
+            <!-- nucleus -->
+            <ellipse cx="110" cy="118" rx="22" ry="12" fill="#1a4a2a" stroke="#39d353" stroke-width="1.5"/>
+            <text x="110" y="122" text-anchor="middle" fill="#39d353" font-size="8">Nucleus</text>
+            <!-- labels -->
+            <line x1="30" y1="50" x2="5" y2="40" stroke="#8b949e" stroke-width="1"/>
+            <text x="3" y="37" fill="#8a6a30" font-size="8" text-anchor="end">Cell wall</text>
+            <line x1="34" y1="70" x2="8" y2="70" stroke="#8b949e" stroke-width="1"/>
+            <text x="6" y="68" fill="#8b949e" font-size="8" text-anchor="end">Cell mem.</text>
+            <text x="110" y="150" fill="#ff6e6e" font-size="8" text-anchor="middle">✗ No chloroplasts (onion = no green)</text>
+            <text x="110" y="162" fill="#39d353" font-size="8" text-anchor="middle">✓ Cell wall ✓ Vacuole ✓ Rectangular</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-card" id="card-tissues">
+    <div class="prac-header" onclick="toggleCard('card-tissues')">
+      <div class="prac-num minor-num">9 &amp; 10</div>
+      <div class="prac-title">Animal &amp; Plant Tissues (Prepared Slides)</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <p style="font-size:0.88rem;margin-bottom:0.7rem"><strong>Animal Tissues:</strong></p>
+      <table class="obs-table">
+        <tr><th>Tissue</th><th>Location</th><th>Key Features</th></tr>
+        <tr><td>Epithelial</td><td>Skin, lining of organs</td><td>Cells tightly packed in layers; protective</td></tr>
+        <tr><td>Connective</td><td>Bone, cartilage, blood</td><td>Cells spread in matrix; supports and connects</td></tr>
+        <tr><td>Muscle</td><td>Muscles</td><td>Elongated cells; striations visible in skeletal muscle</td></tr>
+        <tr><td>Nervous</td><td>Brain, nerves</td><td>Neurons with long extensions (axons &amp; dendrites)</td></tr>
+      </table>
+      <p style="font-size:0.88rem;margin: 0.7rem 0;"><strong>Plant Tissues:</strong></p>
+      <table class="obs-table">
+        <tr><th>Tissue</th><th>Function</th><th>Key Features</th></tr>
+        <tr><td>Epidermal</td><td>Protection, prevents water loss</td><td>Thin flat cells, often has cuticle, stomata present in leaf</td></tr>
+        <tr><td>Vascular (Xylem &amp; Phloem)</td><td>Transport water/minerals (xylem); sugars (phloem)</td><td>Xylem = dead hollow tubes; Phloem = living sieve tubes</td></tr>
+        <tr><td>Photosynthetic (Mesophyll)</td><td>Photosynthesis</td><td>Palisade mesophyll = packed chloroplasts; Spongy mesophyll = air spaces</td></tr>
+        <tr><td>Supporting (Sclerenchyma)</td><td>Support and strength</td><td>Thick cell walls, often dead cells</td></tr>
+      </table>
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: What is the function of xylem tissue?</div>
+          <div class="a">A: Xylem transports water and dissolved mineral salts from roots to leaves. It consists of dead hollow tubes (vessels) that form a continuous pipeline.</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Where is palisade mesophyll found and why is it packed with chloroplasts?</div>
+          <div class="a">A: Palisade mesophyll is found just below the upper epidermis of leaves. It is packed with chloroplasts to maximize absorption of light for photosynthesis.</div>
+        </div>
+      </div>
+
+      <!-- TISSUES DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">🍃 Diagram — Leaf Cross-Section (Plant Tissues) + Neuron Structure</div>
+        <svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="620" height="210" fill="#0d1117"/>
+          <!-- ── LEAF CROSS SECTION ── -->
+          <text x="170" y="16" text-anchor="middle" fill="#8b949e" font-size="10" font-weight="700">Leaf Cross-Section (TS)</text>
+          <!-- Upper epidermis -->
+          <rect x="20" y="25" width="300" height="18" rx="2" fill="#2a4a2a" stroke="#39d353" stroke-width="1"/>
+          <text x="328" y="37" fill="#39d353" font-size="8">Upper Epidermis</text>
+          <!-- Palisade mesophyll -->
+          <rect x="20" y="43" width="300" height="45" rx="2" fill="#1a4a1a" stroke="#2ea82e" stroke-width="1"/>
+          <!-- palisade cells (tall, chloroplast-rich) -->
+          <rect x="25" y="46" width="22" height="38" rx="2" fill="#1e6a1e"/><circle cx="36" cy="55" r="3" fill="#39d353"/><circle cx="36" cy="65" r="3" fill="#39d353"/>
+          <rect x="52" y="46" width="22" height="38" rx="2" fill="#1e6a1e"/><circle cx="63" cy="55" r="3" fill="#39d353"/><circle cx="63" cy="65" r="3" fill="#39d353"/>
+          <rect x="79" y="46" width="22" height="38" rx="2" fill="#1e6a1e"/><circle cx="90" cy="55" r="3" fill="#39d353"/><circle cx="90" cy="65" r="3" fill="#39d353"/>
+          <rect x="106" y="46" width="22" height="38" rx="2" fill="#1e6a1e"/><circle cx="117" cy="55" r="3" fill="#39d353"/><circle cx="117" cy="65" r="3" fill="#39d353"/>
+          <rect x="133" y="46" width="22" height="38" rx="2" fill="#1e6a1e"/>
+          <rect x="160" y="46" width="22" height="38" rx="2" fill="#1e6a1e"/>
+          <text x="328" y="67" fill="#2ea82e" font-size="8">Palisade Mesophyll</text>
+          <text x="328" y="77" fill="#8b949e" font-size="7">(chloroplasts → photosynthesis)</text>
+          <!-- Spongy mesophyll (air spaces) -->
+          <rect x="20" y="88" width="300" height="45" rx="2" fill="#0a2a1a" stroke="#1a5a2a" stroke-width="1"/>
+          <!-- irregular cells with gaps -->
+          <ellipse cx="45" cy="108" rx="14" ry="10" fill="#1a4a1a"/><ellipse cx="85" cy="105" rx="12" ry="9" fill="#1a4a1a"/>
+          <ellipse cx="125" cy="112" rx="16" ry="10" fill="#1a4a1a"/><ellipse cx="165" cy="107" rx="13" ry="9" fill="#1a4a1a"/>
+          <ellipse cx="205" cy="110" rx="15" ry="10" fill="#1a4a1a"/><ellipse cx="245" cy="105" rx="12" ry="8" fill="#1a4a1a"/>
+          <!-- air spaces text -->
+          <text x="328" y="107" fill="#3ddbd9" font-size="8">Spongy Mesophyll</text>
+          <text x="328" y="117" fill="#8b949e" font-size="7">(air spaces for gas exchange)</text>
+          <!-- Vascular bundle -->
+          <rect x="130" y="93" width="50" height="35" rx="3" fill="#3a2a10" stroke="#f0c040" stroke-width="1.5"/>
+          <text x="155" y="115" text-anchor="middle" fill="#f0c040" font-size="7">Vascular</text>
+          <text x="155" y="124" text-anchor="middle" fill="#f0c040" font-size="7">Bundle</text>
+          <!-- Lower epidermis + stomata -->
+          <rect x="20" y="133" width="300" height="18" rx="2" fill="#2a4a2a" stroke="#39d353" stroke-width="1"/>
+          <!-- stomata gaps -->
+          <ellipse cx="70" cy="142" rx="6" ry="3" fill="#0d1117"/><ellipse cx="150" cy="142" rx="6" ry="3" fill="#0d1117"/>
+          <ellipse cx="230" cy="142" rx="6" ry="3" fill="#0d1117"/>
+          <text x="328" y="144" fill="#39d353" font-size="8">Lower Epidermis</text>
+          <text x="328" y="154" fill="#8b949e" font-size="7">(stomata for gas exchange)</text>
+          <text x="328" y="27" fill="#8b949e" font-size="7">(waxy cuticle on top)</text>
+
+          <!-- ── NEURON ── -->
+          <text x="170" y="172" text-anchor="middle" fill="#bc8cff" font-size="9" font-weight="700">Neuron (Nervous Tissue)</text>
+          <!-- dendrites -->
+          <line x1="30" y1="190" x2="60" y2="195" stroke="#bc8cff" stroke-width="2"/>
+          <line x1="30" y1="205" x2="60" y2="198" stroke="#bc8cff" stroke-width="2"/>
+          <line x1="38" y1="182" x2="62" y2="193" stroke="#bc8cff" stroke-width="2"/>
+          <!-- cell body -->
+          <circle cx="80" cy="196" r="16" fill="#2a1a4a" stroke="#bc8cff" stroke-width="2"/>
+          <circle cx="80" cy="196" r="7" fill="#4a2a8a"/><!-- nucleus -->
+          <!-- axon -->
+          <line x1="96" y1="196" x2="310" y2="196" stroke="#bc8cff" stroke-width="3"/>
+          <!-- myelin sheath nodes -->
+          <rect x="120" y="192" width="30" height="8" rx="3" fill="#1a2a4a" stroke="#bc8cff" stroke-width="1"/>
+          <rect x="165" y="192" width="30" height="8" rx="3" fill="#1a2a4a" stroke="#bc8cff" stroke-width="1"/>
+          <rect x="210" y="192" width="30" height="8" rx="3" fill="#1a2a4a" stroke="#bc8cff" stroke-width="1"/>
+          <rect x="255" y="192" width="30" height="8" rx="3" fill="#1a2a4a" stroke="#bc8cff" stroke-width="1"/>
+          <!-- axon terminal -->
+          <line x1="310" y1="196" x2="325" y2="188" stroke="#bc8cff" stroke-width="2"/>
+          <line x1="310" y1="196" x2="325" y2="204" stroke="#bc8cff" stroke-width="2"/>
+          <line x1="310" y1="196" x2="330" y2="196" stroke="#bc8cff" stroke-width="2"/>
+          <!-- labels -->
+          <text x="40" y="180" fill="#8b949e" font-size="7">Dendrites</text>
+          <text x="75" y="220" fill="#8b949e" font-size="7">Cell body</text>
+          <text x="185" y="186" fill="#8b949e" font-size="7">Axon (myelin sheath)</text>
+          <text x="325" y="200" fill="#8b949e" font-size="7">Terminal</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ MAGNIFICATION ══════════════════ -->
+<div class="section" id="magnification">
+  <div class="sec-header">
+    <h2>📏 Magnification Calculation <span class="marks-badge minor-badge">Minor #11 · SLO B-09-10-X-04</span></h2>
+    <p>Calculate magnification, image size, or actual size from given data.</p>
+  </div>
+
+  <div class="concept-box">
+    <strong>Core Formula:</strong> Magnification = Image Size ÷ Actual Size &nbsp;|&nbsp; <em>M = I / A</em><br>
+    Rearranged: Actual Size = Image Size ÷ Magnification &nbsp;|&nbsp; Image Size = Actual Size × Magnification
+  </div>
+
+  <div class="prac-card open" id="card-mag">
+    <div class="prac-header" onclick="toggleCard('card-mag')">
+      <div class="prac-num minor-num">11</div>
+      <div class="prac-title">Magnification, Image Size &amp; Actual Size</div>
+      <div class="prac-toggle">▾</div>
+    </div>
+    <div class="prac-body">
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="label">Formula Triangle</div>
+          <div style="text-align:center;font-size:1.4rem;margin-top:0.3rem">
+            <div style="color:var(--accent-blue);font-family:'Syne',sans-serif;font-weight:700">I</div>
+            <div style="display:flex;gap:1rem;justify-content:center">
+              <span style="color:var(--accent-green);font-family:'Syne',sans-serif;font-weight:700">M</span>
+              <span style="color:var(--accent-yellow);font-family:'Syne',sans-serif;font-weight:700">A</span>
+            </div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem">I = Image · M = Magnification · A = Actual</div>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="label">Important Note</div>
+          Units must match! If image is measured in mm and answer should be in µm:<br>1 mm = 1000 µm<br>Convert carefully before calculating.
+        </div>
+      </div>
+
+      <p style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;margin:1rem 0 0.5rem;">Worked Examples:</p>
+
+      <div class="q-item" style="background:var(--tag-bg);border-radius:8px;padding:0.7rem 1rem;margin-bottom:0.7rem">
+        <div class="q">Example 1: A cell appears 40 mm long on a slide. The actual cell is 0.02 mm. What is the magnification?</div>
+        <div class="a" style="margin-top:0.4rem">M = I ÷ A = 40 mm ÷ 0.02 mm = <strong style="color:var(--accent-green)">×2000</strong></div>
+      </div>
+
+      <div class="q-item" style="background:var(--tag-bg);border-radius:8px;padding:0.7rem 1rem;margin-bottom:0.7rem">
+        <div class="q">Example 2: Magnification is ×500. Actual size of organelle is 0.004 mm. What is the image size?</div>
+        <div class="a" style="margin-top:0.4rem">I = M × A = 500 × 0.004 mm = <strong style="color:var(--accent-green)">2 mm</strong></div>
+      </div>
+
+      <div class="q-item" style="background:var(--tag-bg);border-radius:8px;padding:0.7rem 1rem;margin-bottom:0.7rem">
+        <div class="q">Example 3: Image size = 50 mm, magnification = ×400. What is the actual size in µm?</div>
+        <div class="a" style="margin-top:0.4rem">A = I ÷ M = 50 mm ÷ 400 = 0.125 mm = <strong style="color:var(--accent-green)">125 µm</strong> &nbsp;(multiply mm × 1000 to get µm)</div>
+      </div>
+
+      <div class="qa-block">
+        <h4>📝 Likely Exam Q&A</h4>
+        <div class="q-item">
+          <div class="q">Q: Total magnification of microscope = eyepiece × objective. Eyepiece = ×10, objective = ×40. What is total?</div>
+          <div class="a">A: Total magnification = 10 × 40 = ×400</div>
+        </div>
+        <div class="q-item">
+          <div class="q">Q: Why do biologists use µm (micrometres) for cell measurements?</div>
+          <div class="a">A: Cells are extremely small — typically 10–100 µm in diameter. Using µm avoids writing many zeros. 1 mm = 1000 µm. 1 µm = 0.001 mm.</div>
+        </div>
+      </div>
+      <div class="tip-box"><strong>⚡ Exam Tip:</strong> Always state the unit in your answer. The most common mistake is forgetting to convert mm to µm or leaving out the × symbol in magnification (e.g. write "×400" not just "400").</div>
+
+      <!-- MAGNIFICATION DIAGRAM -->
+      <div class="diagram-section" style="margin-top:1rem">
+        <div class="diagram-label">📏 Diagram — Microscope Structure + Magnification Formula Triangle</div>
+        <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">
+          <rect width="600" height="220" fill="#0d1117"/>
+          <!-- ── MICROSCOPE (left) ── -->
+          <!-- eyepiece -->
+          <rect x="100" y="20" width="30" height="55" rx="5" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+          <text x="140" y="50" fill="#58a6ff" font-size="9">Eyepiece</text>
+          <text x="140" y="61" fill="#8b949e" font-size="8">(e.g. ×10)</text>
+          <!-- body tube -->
+          <rect x="107" y="75" width="16" height="50" rx="3" fill="#2a3a4a" stroke="#444c56" stroke-width="1.5"/>
+          <!-- revolving nosepiece -->
+          <ellipse cx="115" cy="128" rx="22" ry="8" fill="#2a3a4a" stroke="#58a6ff" stroke-width="1.5"/>
+          <!-- objective lens -->
+          <rect x="110" y="136" width="10" height="35" rx="3" fill="#1c2333" stroke="#39d353" stroke-width="2"/>
+          <text x="135" y="155" fill="#39d353" font-size="9">Objective lens</text>
+          <text x="135" y="166" fill="#8b949e" font-size="8">(e.g. ×40)</text>
+          <!-- stage -->
+          <rect x="60" y="175" width="110" height="12" rx="3" fill="#2a3a4a" stroke="#444c56" stroke-width="1.5"/>
+          <!-- slide on stage -->
+          <rect x="85" y="171" width="60" height="6" rx="1" fill="#cde8ff" opacity="0.6"/>
+          <!-- arm -->
+          <rect x="118" y="75" width="50" height="12" rx="4" fill="#2a3a4a" stroke="#444c56" stroke-width="1.5"/>
+          <rect x="164" y="75" width="12" height="105" rx="4" fill="#2a3a4a" stroke="#444c56" stroke-width="1.5"/>
+          <!-- base -->
+          <rect x="60" y="187" width="120" height="16" rx="5" fill="#2a3a4a" stroke="#58a6ff" stroke-width="1.5"/>
+          <!-- focus knob -->
+          <circle cx="168" cy="140" r="10" fill="#3a4a5a" stroke="#58a6ff" stroke-width="1.5"/>
+          <text x="182" y="142" fill="#8b949e" font-size="8">Focus knob</text>
+          <!-- light source arrow -->
+          <line x1="115" y1="210" x2="115" y2="188" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="80" y="215" fill="#f0c040" font-size="8">Light source ↑</text>
+          <!-- Total magnification label -->
+          <text x="115" y="14" text-anchor="middle" fill="#8b949e" font-size="9" font-weight="700">Compound Microscope</text>
+
+          <!-- ── FORMULA TRIANGLE (right) ── -->
+          <text x="420" y="20" text-anchor="middle" fill="#8b949e" font-size="10" font-weight="700">Magnification Formula Triangle</text>
+          <!-- triangle -->
+          <polygon points="420,45 340,170 500,170" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+          <!-- dividing line -->
+          <line x1="340" y1="120" x2="500" y2="120" stroke="#58a6ff" stroke-width="1.5"/>
+          <!-- I (top) -->
+          <text x="420" y="100" text-anchor="middle" fill="#58a6ff" font-size="26" font-weight="800">I</text>
+          <text x="420" y="115" text-anchor="middle" fill="#8b949e" font-size="9">Image size</text>
+          <!-- M (bottom left) -->
+          <text x="366" y="158" text-anchor="middle" fill="#39d353" font-size="22" font-weight="800">M</text>
+          <text x="366" y="170" text-anchor="middle" fill="#8b949e" font-size="8">Magnification</text>
+          <!-- A (bottom right) -->
+          <text x="473" y="158" text-anchor="middle" fill="#f0c040" font-size="22" font-weight="800">A</text>
+          <text x="473" y="170" text-anchor="middle" fill="#8b949e" font-size="8">Actual size</text>
+          <!-- formulas below -->
+          <text x="420" y="188" text-anchor="middle" fill="#39d353" font-size="10" font-weight="700">M = I ÷ A</text>
+          <text x="340" y="200" text-anchor="middle" fill="#58a6ff" font-size="9">I = M × A</text>
+          <text x="500" y="200" text-anchor="middle" fill="#f0c040" font-size="9">A = I ÷ M</text>
+          <!-- unit conversion note -->
+          <text x="420" y="215" text-anchor="middle" fill="#bc8cff" font-size="9">1 mm = 1000 µm  |  Total mag = eyepiece × objective</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const idx = ['overview','food','enzyme','photo','minerals','transpiration','co2','tropic','minor','microscope','magnification'].indexOf(id);
+    document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
